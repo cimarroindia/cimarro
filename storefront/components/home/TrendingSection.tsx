@@ -5,6 +5,8 @@ import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import { homeConfig, type TrendingTabConfig } from "@/config/home";
 import { getProducts } from "@/lib/api/products";
+import { triggerHaptic } from "@/lib/haptics";
+import { useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/ui";
 import type { Product } from "@/types";
@@ -33,6 +35,9 @@ export function TrendingSection({
     initialProducts
   );
   const [isLoading, setIsLoading] = React.useState(false);
+  const stickyTabsRef = React.useRef<HTMLDivElement>(null);
+
+  useLiquidGlass(stickyTabsRef, { scale: -60, chroma: 4 });
   const [hasError, setHasError] = React.useState(false);
   const [quickAddProduct, setQuickAddProduct] = React.useState<Product | null>(
     null
@@ -82,15 +87,19 @@ export function TrendingSection({
 
         {/* Sticky Tabs below Header */}
         <div
+          ref={stickyTabsRef}
           className={cn(
-            "sticky z-30 -mx-4 bg-white px-4 transition-[top] duration-200 md:mx-0 md:px-0",
+            "liquid-glass sticky z-30 -mx-4 px-4 transition-[top] duration-200 md:mx-0 md:px-0",
             isHeaderHidden ? "top-0" : "top-16"
           )}
         >
           <ScrollableTabs
             tabs={tabs}
             activeId={activeTab}
-            onChange={handleTabChange}
+            onChange={(id) => {
+              triggerHaptic("light");
+              void handleTabChange(id);
+            }}
             ariaLabel={homeConfig.trendingSection.title}
           />
         </div>

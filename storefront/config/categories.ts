@@ -28,6 +28,7 @@ export interface MenuCategoryItem {
   id: string;
   label: string;
   href: string;
+  image?: string;
   badge?: {
     text: string;
     variant: "new" | "promo";
@@ -82,49 +83,90 @@ export const menuStoryCards: readonly MenuStoryCard[] = [
 ];
 
 export const menuCategoryList: readonly MenuCategoryItem[] = [
-  { id: "shop-all", label: "SHOP ALL", href: "/collections/all" },
-  { id: "bestsellers", label: "BESTSELLERS", href: "/collections/bestsellers" },
+  {
+    id: "shop-all",
+    label: "SHOP ALL",
+    href: "/collections/all",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/hero.jpg",
+  },
+  {
+    id: "bestsellers",
+    label: "BESTSELLERS",
+    href: "/collections/bestsellers",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
+  },
+  {
+    id: "shirts",
+    label: "SHIRTS",
+    href: "/collections/shirts",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
+    children: [
+      { id: "all-shirts", label: "All Shirts", href: "/collections/shirts" },
+      { id: "linen-shirts", label: "Linen Shirts", href: "/collections/linen-edit" },
+    ],
+  },
+  {
+    id: "bootcut-jeans",
+    label: "BOOTCUT JEANS",
+    href: "/collections/bootcut-jeans",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/bootcut.jpg",
+    badge: { text: "NEW", variant: "new" },
+  },
+  {
+    id: "polos",
+    label: "POLO T-SHIRTS",
+    href: "/collections/polos",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/polos.jpg",
+  },
+  {
+    id: "hoodies",
+    label: "HOODIES",
+    href: "/collections/hoodies",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/hoodies.jpg",
+  },
+  {
+    id: "t-shirts",
+    label: "T-SHIRTS",
+    href: "/collections/t-shirts",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/tshirts.jpg",
+  },
+  {
+    id: "gym-clothes",
+    label: "GYM CLOTHES",
+    href: "/collections/gym-activewear",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/gym.jpg",
+  },
+  {
+    id: "trousers",
+    label: "TROUSERS",
+    href: "/collections/trousers",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/trousers.jpg",
+  },
   {
     id: "outerwear",
     label: "OUTERWEAR",
     href: "/collections/outerwear",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/outerwear.jpg",
     children: [
-      { id: "jackets", label: "Jackets", href: "/collections/outerwear" },
-      { id: "bombers", label: "Bombers", href: "/collections/outerwear" },
-      { id: "coats", label: "Coats", href: "/collections/outerwear" },
+      { id: "all-outerwear", label: "All Outerwear", href: "/collections/outerwear" },
+      { id: "hoodies-sub", label: "Hoodies", href: "/collections/hoodies" },
     ],
   },
-  { id: "shirts", label: "SHIRTS", href: "/collections/shirts" },
-  { id: "t-shirts-polo", label: "T-SHIRTS | POLO", href: "/collections/t-shirts" },
-  { id: "jeans", label: "JEANS", href: "/collections/denim" },
-  { id: "trousers", label: "TROUSERS", href: "/collections/trousers" },
   {
-    id: "innerwear",
-    label: "INNERWEAR",
-    href: "/collections/t-shirts",
-    badge: { text: "NEW", variant: "new" },
+    id: "linen-edit",
+    label: "LINEN EDIT",
+    href: "/collections/linen-edit",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/linen.jpg",
   },
-  { id: "footwear", label: "FOOTWEAR", href: "/collections/footwear" },
-  { id: "cargo-pants", label: "CARGO PANTS", href: "/collections/trousers" },
-  { id: "joggers", label: "JOGGERS", href: "/collections/trousers" },
-  { id: "shorts", label: "SHORTS", href: "/collections/shorts" },
-  { id: "overshirts", label: "OVERSHIRTS", href: "/collections/shirts" },
-  {
-    id: "perfumes",
-    label: "PERFUMES",
-    href: "/collections/perfumes",
-    badge: { text: "FLAT 50% OFF", variant: "promo" },
-  },
-  {
-    id: "accessories",
-    label: "ACCESSORIES",
-    href: "/collections/accessories",
-    children: [
-      { id: "belts", label: "Belts", href: "/collections/accessories" },
-      { id: "caps", label: "Caps", href: "/collections/accessories" },
-      { id: "wallets", label: "Wallets", href: "/collections/accessories" },
-      { id: "sunglasses", label: "Sunglasses", href: "/collections/accessories" },
-    ],
-  },
-  { id: "bags", label: "BAGS", href: "/collections/accessories" },
 ];

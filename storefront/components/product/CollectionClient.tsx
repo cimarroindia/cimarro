@@ -7,6 +7,8 @@ import { ArrowUpDown, PackageSearch, SlidersHorizontal, X } from "lucide-react";
 import { collectionConfig } from "@/config/collections";
 import { getProducts } from "@/lib/api/products";
 import { formatINR } from "@/lib/format";
+import { triggerHaptic } from "@/lib/haptics";
+import { useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/ui";
 import type {
@@ -241,6 +243,10 @@ export function CollectionClient({
     void fetchPageOne(parsedInitial.filters, parsedInitial.sort);
   }, [fetchPageOne, parsedInitial.filters, parsedInitial.sort, searchParams]);
 
+  const stickyToolbarRef = React.useRef<HTMLDivElement>(null);
+
+  useLiquidGlass(stickyToolbarRef, { scale: -60, chroma: 4 });
+
   // Infinite scroll IntersectionObserver
   const loadMore = React.useCallback(async () => {
     if (isLoading || isLoadingMore || page >= totalPages) {
@@ -438,15 +444,19 @@ export function CollectionClient({
 
       {/* Sticky Mobile Toolbar */}
       <div
+        ref={stickyToolbarRef}
         className={cn(
-          "sticky z-30 border-y border-gray-200 bg-white transition-[top] duration-200 lg:hidden",
+          "liquid-glass sticky z-30 border-y border-gray-200/70 transition-[top] duration-200 lg:hidden",
           isHeaderHidden ? "top-0" : "top-16"
         )}
       >
-        <div className="container grid grid-cols-2 divide-x divide-gray-200 px-0">
+        <div className="container grid grid-cols-2 divide-x divide-gray-200/70 px-0">
           <button
             type="button"
-            onClick={() => setSortOpen(true)}
+            onClick={() => {
+              triggerHaptic("light");
+              setSortOpen(true);
+            }}
             className="flex min-h-12 items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-black cursor-pointer"
           >
             <ArrowUpDown className="h-4 w-4" aria-hidden="true" />
@@ -455,7 +465,10 @@ export function CollectionClient({
 
           <button
             type="button"
-            onClick={() => setFilterOpen(true)}
+            onClick={() => {
+              triggerHaptic("light");
+              setFilterOpen(true);
+            }}
             className="flex min-h-12 items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-black cursor-pointer"
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />

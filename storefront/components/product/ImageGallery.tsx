@@ -69,7 +69,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
   }
 
   return (
-    <div className="flex flex-col gap-3 lg:flex-row lg:gap-4">
+    <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:gap-4">
       {/* Desktop Left Thumbnails */}
       <div className="hidden lg:flex lg:w-20 lg:flex-col lg:gap-2.5">
         {images.map((src, idx) => {
@@ -99,7 +99,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
       </div>
 
       {/* Main Image Carousel */}
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-[2px] border border-gray-200 bg-gray-100">
+      <div className="relative flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-[2px] border border-gray-200 bg-gray-100">
         <motion.div
           key={`${images[activeIndex]}-${activeIndex}`}
           drag="x"
@@ -111,7 +111,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
             setZoomed(false);
             setLightboxOpen(true);
           }}
-          className="group relative mx-auto aspect-[3/4] h-[58dvh] max-h-[520px] w-auto max-w-full cursor-zoom-in overflow-hidden sm:h-[64dvh] sm:max-h-[600px] lg:h-[calc(100dvh-9.5rem)] lg:max-h-[740px]"
+          className="group relative mx-auto aspect-[3/4] w-full max-w-[390px] max-h-[58dvh] cursor-zoom-in overflow-hidden sm:max-w-[450px] sm:max-h-[64dvh] lg:max-w-[555px] lg:max-h-[calc(100dvh-9.5rem)]"
         >
           <Image
             src={images[activeIndex]}

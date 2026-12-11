@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 export type ToastVariant = "default" | "success" | "error";
@@ -16,8 +17,8 @@ export interface ToastProps {
 }
 
 const toastStyles: Record<ToastVariant, string> = {
-  default: "bg-black text-white border-black",
-  success: "bg-black text-white border-black",
+  default: "liquid-glass-dark border-white/15 text-white",
+  success: "liquid-glass-dark border-white/15 text-white",
   error: "bg-price-red text-white border-price-red",
 };
 
@@ -32,6 +33,14 @@ export function Toast({
   closeLabel = "Dismiss",
   className,
 }: ToastProps) {
+  const toastRef = React.useRef<HTMLDivElement>(null);
+
+  useLiquidGlass(toastRef, {
+    scale: -60,
+    chroma: 4,
+    enabled: open && variant !== "error",
+  });
+
   React.useEffect(() => {
     if (!open) {
       return;
@@ -58,6 +67,7 @@ export function Toast({
 
   return (
     <div
+      ref={toastRef}
       role="status"
       aria-live="polite"
       className={cn(

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play, Volume2, VolumeX } from "lucide-react";
 import { homeConfig } from "@/config/home";
 import { formatINR } from "@/lib/format";
+import { useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -41,7 +42,10 @@ function ReelCard({
   isSectionVisible: boolean;
 }) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const muteBtnRef = React.useRef<HTMLButtonElement>(null);
   const [muted, setMuted] = React.useState(true);
+
+  useLiquidGlass(muteBtnRef, { scale: -112, chroma: 6 });
 
   React.useEffect(() => {
     const video = videoRef.current;
@@ -95,7 +99,7 @@ function ReelCard({
       {!card.videoUrl && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2px] bg-white/85 text-black shadow-md backdrop-blur-sm"
+          className="liquid-glass pointer-events-none absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2px] text-black"
         >
           <Play className="ml-0.5 h-5 w-5 fill-black" />
         </span>
@@ -109,10 +113,11 @@ function ReelCard({
       </div>
 
       <button
+        ref={muteBtnRef}
         type="button"
         onClick={toggleMute}
         aria-label={muted ? "Unmute video" : "Mute video"}
-        className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-[2px] bg-black/70 text-white hover:bg-black cursor-pointer"
+        className="liquid-glass-dark absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-[2px] text-white cursor-pointer"
       >
         {muted ? (
           <VolumeX className="h-4 w-4" aria-hidden="true" />
@@ -159,8 +164,13 @@ export function ShopTheLookReels({
 }: ShopTheLookReelsProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
   const scrollerRef = React.useRef<HTMLDivElement>(null);
+  const prevBtnRef = React.useRef<HTMLButtonElement>(null);
+  const nextBtnRef = React.useRef<HTMLButtonElement>(null);
   const [reels, setReels] = React.useState<ReelItem[]>(initialReels);
   const [isVisible, setIsVisible] = React.useState(false);
+
+  useLiquidGlass(prevBtnRef, { scale: -112, chroma: 6 });
+  useLiquidGlass(nextBtnRef, { scale: -112, chroma: 6 });
 
   React.useEffect(() => {
     if (initialReels.length > 0) {
@@ -245,10 +255,11 @@ export function ShopTheLookReels({
 
         <div className="relative">
           <button
+            ref={prevBtnRef}
             type="button"
             aria-label="Previous reel"
             onClick={() => scrollByCard(-1)}
-            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-[2px] border border-gray-200 bg-white/95 text-black shadow-subtle hover:bg-white cursor-pointer"
+            className="liquid-glass absolute left-2 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-[2px] text-black cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -267,10 +278,11 @@ export function ShopTheLookReels({
           </div>
 
           <button
+            ref={nextBtnRef}
             type="button"
             aria-label="Next reel"
             onClick={() => scrollByCard(1)}
-            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-[2px] border border-gray-200 bg-white/95 text-black shadow-subtle hover:bg-white cursor-pointer"
+            className="liquid-glass absolute right-2 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-[2px] text-black cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>

@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           Skip to main content
         </a>
-        <div className="flex min-h-screen flex-col bg-white text-black">
+        <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-black">
           <Header />
           <SideDrawer />
           <SearchOverlay />

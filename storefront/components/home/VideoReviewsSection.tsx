@@ -4,6 +4,7 @@ import * as React from "react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import { homeConfig } from "@/config/home";
 import type { ReviewItem } from "@/lib/api/reviews";
+import { useLiquidGlass } from "@/lib/hooks";
 
 function VideoReviewCard({ review }: { review: ReviewItem }) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -85,7 +86,12 @@ function VideoReviewCard({ review }: { review: ReviewItem }) {
  */
 export function VideoReviewsSection() {
   const scrollerRef = React.useRef<HTMLDivElement>(null);
+  const prevBtnRef = React.useRef<HTMLButtonElement>(null);
+  const nextBtnRef = React.useRef<HTMLButtonElement>(null);
   const [reviews, setReviews] = React.useState<ReviewItem[]>([]);
+
+  useLiquidGlass(prevBtnRef, { scale: -112, chroma: 6, enabled: reviews.length > 0 });
+  useLiquidGlass(nextBtnRef, { scale: -112, chroma: 6, enabled: reviews.length > 0 });
 
   React.useEffect(() => {
     let cancelled = false;
@@ -129,10 +135,11 @@ export function VideoReviewsSection() {
 
         <div className="relative">
           <button
+            ref={prevBtnRef}
             type="button"
             aria-label="Previous video review"
             onClick={() => scrollByCard(-1)}
-            className="absolute left-0 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/90 text-black shadow-subtle hover:bg-white cursor-pointer"
+            className="liquid-glass absolute left-0 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full text-black cursor-pointer"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -147,10 +154,11 @@ export function VideoReviewsSection() {
           </div>
 
           <button
+            ref={nextBtnRef}
             type="button"
             aria-label="Next video review"
             onClick={() => scrollByCard(1)}
-            className="absolute right-0 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/90 text-black shadow-subtle hover:bg-white cursor-pointer"
+            className="liquid-glass absolute right-0 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full text-black cursor-pointer"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import type { Banner } from "@/types";
 
@@ -18,6 +19,11 @@ export interface HeroCarouselProps {
 export function HeroCarousel({ banners }: HeroCarouselProps) {
   const [index, setIndex] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
+  const prevBtnRef = React.useRef<HTMLButtonElement>(null);
+  const nextBtnRef = React.useRef<HTMLButtonElement>(null);
+
+  useLiquidGlass(prevBtnRef, { scale: -112, chroma: 6 });
+  useLiquidGlass(nextBtnRef, { scale: -112, chroma: 6 });
 
   const count = banners.length;
 
@@ -80,7 +86,7 @@ export function HeroCarousel({ banners }: HeroCarouselProps) {
             onDragEnd={handleDragEnd}
             className="relative h-full w-full cursor-grab active:cursor-grabbing"
           >
-            <Link href={current.ctaHref} className="block h-full w-full">
+            <Link href={current.ctaHref} className="relative block h-full w-full">
               <Image
                 src={current.image}
                 alt={current.title}
@@ -98,7 +104,7 @@ export function HeroCarousel({ banners }: HeroCarouselProps) {
 
               {/* Top-Right Eyebrow Tag */}
               {current.eyebrow && (
-                <span className="absolute right-4 top-4 rounded-[2px] bg-black/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm md:right-8 md:top-8">
+                <span className="liquid-glass-dark absolute right-4 top-4 rounded-[2px] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white md:right-8 md:top-8">
                   {current.eyebrow}
                 </span>
               )}
@@ -123,18 +129,20 @@ export function HeroCarousel({ banners }: HeroCarouselProps) {
         {count > 1 && (
           <>
             <button
+              ref={prevBtnRef}
               type="button"
               aria-label="Previous slide"
               onClick={() => setIndex((prev) => (prev - 1 + count) % count)}
-              className="hidden lg:inline-flex absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full bg-white/75 text-black hover:bg-white cursor-pointer"
+              className="liquid-glass hidden lg:inline-flex absolute left-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full text-black hover:brightness-95 cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <button
+              ref={nextBtnRef}
               type="button"
               aria-label="Next slide"
               onClick={() => setIndex((prev) => (prev + 1) % count)}
-              className="hidden lg:inline-flex absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full bg-white/75 text-black hover:bg-white cursor-pointer"
+              className="liquid-glass hidden lg:inline-flex absolute right-3 top-1/2 -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full text-black hover:brightness-95 cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

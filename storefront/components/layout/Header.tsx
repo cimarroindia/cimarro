@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { shellConfig } from "@/config/shell";
 import { siteConfig } from "@/config/site";
-import { useIsMounted } from "@/lib/hooks";
+import { triggerHaptic } from "@/lib/haptics";
+import { useIsMounted, useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/store/cart";
 import { useUiStore } from "@/store/ui";
@@ -24,6 +25,9 @@ export function Header() {
   const mounted = useIsMounted();
   const [hasBorder, setHasBorder] = React.useState(false);
   const lastScrollY = React.useRef(0);
+  const headerRef = React.useRef<HTMLElement>(null);
+
+  useLiquidGlass(headerRef, { scale: -60, chroma: 4 });
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -45,9 +49,10 @@ export function Header() {
 
   return (
     <header
+      ref={headerRef}
       className={cn(
-        "sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md transition-transform duration-200",
-        hasBorder ? "border-b border-gray-200" : "border-b border-transparent",
+        "liquid-glass sticky top-0 z-40 w-full transition-transform duration-200",
+        hasBorder ? "border-b border-gray-200/80" : "border-b border-transparent",
         isHidden ? "-translate-y-full" : "translate-y-0"
       )}
     >
@@ -55,7 +60,10 @@ export function Header() {
         {/* Left: Hamburger */}
         <button
           type="button"
-          onClick={() => setMobileMenuOpen(true)}
+          onClick={() => {
+            triggerHaptic("light");
+            setMobileMenuOpen(true);
+          }}
           aria-label={shellConfig.header.openMenuLabel}
           className="-ml-2 inline-flex min-h-12 min-w-12 items-center justify-center rounded-[2px] text-black hover:bg-gray-100 cursor-pointer"
         >
@@ -74,7 +82,10 @@ export function Header() {
         <div className="flex items-center gap-0.5 lg:gap-1">
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
+            onClick={() => {
+              triggerHaptic("light");
+              setSearchOpen(true);
+            }}
             aria-label={shellConfig.header.searchLabel}
             className="inline-flex min-h-12 min-w-10 items-center justify-center rounded-[2px] text-black hover:bg-gray-100 cursor-pointer lg:min-w-11"
           >

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Heart, Ruler } from "lucide-react";
 import { pdpConfig } from "@/config/product";
 import { siteConfig } from "@/config/site";
+import { triggerHaptic } from "@/lib/haptics";
 import { formatDiscount } from "@/lib/format";
 import { useIsMounted } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -88,6 +89,7 @@ export function ProductDetailClient({
     }
 
     if (!selectedSize) {
+      triggerHaptic("error");
       setShakeTrigger((prev) => prev + 1);
       showToast(pdpConfig.selectSizeToast, "error");
       return;
@@ -105,6 +107,7 @@ export function ProductDetailClient({
       quantity: 1,
     });
 
+    triggerHaptic("success");
     triggerBagBump();
     setJustAdded(true);
     showToast(pdpConfig.addedToBagToast, "success");
@@ -134,7 +137,7 @@ export function ProductDetailClient({
   ];
 
   return (
-    <main className="min-h-screen bg-white text-black pb-24 lg:pb-12">
+    <main className="min-h-screen overflow-x-clip bg-white text-black pb-24 lg:pb-12">
       <div className="container pt-4 md:pt-6">
         <Breadcrumb
           items={[
@@ -149,11 +152,11 @@ export function ProductDetailClient({
 
         {/* Top 2-Column Layout */}
         <div className="mt-4 grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7 lg:sticky lg:top-20 lg:self-start">
+          <div className="min-w-0 lg:col-span-7 lg:sticky lg:top-20 lg:self-start">
             <ImageGallery images={product.images} productName={product.name} />
           </div>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className="min-w-0 flex flex-col gap-6 lg:col-span-5">
             {/* Info Block */}
             <div className="flex flex-col gap-2 border-b border-gray-200 pb-5">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-600">

@@ -1,6 +1,7 @@
 export interface NavLink {
   label: string;
   href: string;
+  image?: string;
   children?: NavLink[];
 }
 
@@ -76,30 +77,74 @@ export const mobileBottomNavTabs: readonly BottomNavTabConfig[] = [
 ];
 
 export const sideDrawerCategories: NavLink[] = [
-  { label: "New Arrivals", href: "/new" },
+  {
+    label: "New Arrivals",
+    href: "/new",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/hero.jpg",
+  },
   {
     label: "Shirts",
     href: "/collections/shirts",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
     children: [
       { label: "All Shirts", href: "/collections/shirts" },
       { label: "Linen Shirts", href: "/collections/linen-edit" },
     ],
   },
-  { label: "T-Shirts", href: "/collections/t-shirts" },
-  { label: "Polo T-Shirts", href: "/collections/polos" },
-  { label: "Hoodies", href: "/collections/hoodies" },
-  { label: "Bootcut Jeans", href: "/collections/bootcut-jeans" },
-  { label: "Trousers", href: "/collections/trousers" },
-  { label: "Gym Clothes", href: "/collections/gym-activewear" },
+  {
+    label: "T-Shirts",
+    href: "/collections/t-shirts",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/tshirts.jpg",
+  },
+  {
+    label: "Polo T-Shirts",
+    href: "/collections/polos",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/polos.jpg",
+  },
+  {
+    label: "Hoodies",
+    href: "/collections/hoodies",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/hoodies.jpg",
+  },
+  {
+    label: "Bootcut Jeans",
+    href: "/collections/bootcut-jeans",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/bootcut.jpg",
+  },
+  {
+    label: "Trousers",
+    href: "/collections/trousers",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/trousers.jpg",
+  },
+  {
+    label: "Gym Clothes",
+    href: "/collections/gym-activewear",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/gym.jpg",
+  },
   {
     label: "Outerwear",
     href: "/collections/outerwear",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/outerwear.jpg",
     children: [
       { label: "All Outerwear", href: "/collections/outerwear" },
       { label: "Hoodies", href: "/collections/hoodies" },
     ],
   },
-  { label: "Linen Edit", href: "/collections/linen-edit" },
+  {
+    label: "Linen Edit",
+    href: "/collections/linen-edit",
+    image:
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/linen.jpg",
+  },
 ];
 
 export const sideDrawerHelpLinks: NavLink[] = [

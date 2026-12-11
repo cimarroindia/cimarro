@@ -3,6 +3,7 @@
 import * as React from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { X } from "lucide-react";
+import { useLiquidGlass } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 export interface BottomSheetProps {
@@ -31,6 +32,8 @@ export function BottomSheet({
   const sheetRef = React.useRef<HTMLDivElement>(null);
   const previousFocusRef = React.useRef<HTMLElement | null>(null);
   const titleId = React.useId();
+
+  useLiquidGlass(sheetRef, { scale: -60, chroma: 4, enabled: open });
 
   React.useEffect(() => {
     if (!open) {
@@ -134,7 +137,7 @@ export function BottomSheet({
             dragElastic={{ top: 0, bottom: 0.5 }}
             onDragEnd={handleDragEnd}
             className={cn(
-              "relative z-10 w-full max-w-lg rounded-t-[2px] md:rounded-[2px] border border-gray-200 bg-white p-5 shadow-elevated",
+              "liquid-glass relative z-10 w-full max-w-lg rounded-t-[2px] md:rounded-[2px] p-5",
               className
             )}
           >

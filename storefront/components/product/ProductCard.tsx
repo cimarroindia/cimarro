@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Heart, Plus } from "lucide-react";
 import { homeConfig } from "@/config/home";
 import { formatDiscount, formatINR } from "@/lib/format";
+import { triggerHaptic } from "@/lib/haptics";
 import { useIsMounted } from "@/lib/hooks";
 import { BLUR_DATA_URL } from "@/lib/image";
 import { cn } from "@/lib/utils";
@@ -62,7 +63,10 @@ export function ProductCard({
         {/* Top-Right Outline Heart */}
         <button
           type="button"
-          onClick={() => toggleWishlist(product.id)}
+          onClick={() => {
+            triggerHaptic("light");
+            toggleWishlist(product.id);
+          }}
           aria-pressed={isWishlisted}
           aria-label={
             isWishlisted
@@ -117,7 +121,10 @@ export function ProductCard({
 
           <button
             type="button"
-            onClick={() => onQuickAdd(product)}
+            onClick={() => {
+            triggerHaptic("light");
+            onQuickAdd(product);
+          }}
             aria-label={`${homeConfig.quickAdd.quickAddAriaPrefix} ${product.name}`}
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-black hover:text-accent cursor-pointer"
           >

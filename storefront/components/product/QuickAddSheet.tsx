@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { homeConfig } from "@/config/home";
 import { formatDiscount } from "@/lib/format";
+import { triggerHaptic } from "@/lib/haptics";
 import { useCartStore } from "@/store/cart";
 import { useUiStore } from "@/store/ui";
 import type { Product, SizeCode } from "@/types";
@@ -47,6 +48,7 @@ function QuickAddBody({
       quantity: 1,
     });
 
+    triggerHaptic("success");
     triggerBagBump();
     showToast(homeConfig.quickAdd.addedToast, "success");
     onClose();

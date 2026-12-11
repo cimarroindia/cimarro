@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import { siteConfig } from "@/config/site";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({
           }}
         />
         <AppShell>{children}</AppShell>
+        <Script src="/liquid-glass.js" strategy="afterInteractive" />
       </body>
     </html>
   );

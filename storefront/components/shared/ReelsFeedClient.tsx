@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import type { ReelRecord } from "@/lib/api/reels";
 import { formatINR } from "@/lib/format";
+import { triggerHaptic } from "@/lib/haptics";
+import { useLiquidGlass } from "@/lib/hooks";
 import { useCartStore } from "@/store/cart";
 import { useWishlistStore } from "@/store/wishlist";
 import type { Product, SizeCode, StoreLocation } from "@/types";
@@ -328,6 +330,15 @@ export function ReelsFeedClient({
   const addItem = useCartStore((s) => s.addItem);
 
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const upBtnRef = React.useRef<HTMLButtonElement>(null);
+  const downBtnRef = React.useRef<HTMLButtonElement>(null);
+  const hintRef = React.useRef<HTMLSpanElement>(null);
+  const storesBtnRef = React.useRef<HTMLButtonElement>(null);
+
+  useLiquidGlass(upBtnRef, { scale: -112, chroma: 6 });
+  useLiquidGlass(downBtnRef, { scale: -112, chroma: 6 });
+  useLiquidGlass(hintRef, { scale: -60, chroma: 4 });
+  useLiquidGlass(storesBtnRef, { scale: -112, chroma: 6, enabled: showRetailStores });
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [muted, setMuted] = React.useState(true);
   const [selectedProduct, setSelectedProduct] = React.useState<Product | null>(
@@ -410,9 +421,11 @@ export function ReelsFeedClient({
 
   const handleAddToBag = () => {
     if (!selectedProduct || !selectedSize) {
+      triggerHaptic("error");
       showToast("Select a size", "error");
       return;
     }
+    triggerHaptic("success");
     addItem({
       productId: selectedProduct.id,
       slug: selectedProduct.slug,
@@ -451,16 +464,20 @@ export function ReelsFeedClient({
           <span className="text-xs font-bold uppercase tracking-[0.22em] text-white">
             Reels
           </span>
-          <span className="hidden rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[11px] text-gray-200 backdrop-blur-md md:inline-flex">
+          <span
+            ref={hintRef}
+            className="liquid-glass-dark hidden rounded-full px-3 py-1 text-[11px] text-gray-200 md:inline-flex"
+          >
             Scroll to browse · Right-click for product details
           </span>
         </div>
 
         {showRetailStores && (
           <button
+            ref={storesBtnRef}
             type="button"
             onClick={() => setStoresOpen(true)}
-            className="pointer-events-auto inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md hover:bg-black cursor-pointer"
+            className="liquid-glass-dark pointer-events-auto inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
           >
             <MapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>Retail Stores ({stores.length})</span>
@@ -471,20 +488,22 @@ export function ReelsFeedClient({
       {/* Desktop Up/Down Navigation Arrows */}
       <div className="absolute right-6 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2 md:flex">
         <button
+          ref={upBtnRef}
           type="button"
           onClick={() => scrollToSlide(activeIndex - 1)}
           disabled={activeIndex === 0}
           aria-label="Previous reel"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 disabled:opacity-30 cursor-pointer"
+          className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-white disabled:opacity-30 cursor-pointer"
         >
           <ChevronUp className="h-5 w-5" aria-hidden="true" />
         </button>
         <button
+          ref={downBtnRef}
           type="button"
           onClick={() => scrollToSlide(activeIndex + 1)}
           disabled={activeIndex >= slides.length - 1}
           aria-label="Next reel"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20 disabled:opacity-30 cursor-pointer"
+          className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-white disabled:opacity-30 cursor-pointer"
         >
           <ChevronDown className="h-5 w-5" aria-hidden="true" />
         </button>

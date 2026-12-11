@@ -48,12 +48,15 @@
   padding-inline: clamp(16px, 3vw, 48px);
 }
 
+html,
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 * {
@@ -78,5 +81,46 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Liquid Glass material dressing (README recipe, light + dark themes) */
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.14)
+  );
+  color: #000000;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 22, 0.34),
+    rgba(14, 14, 22, 0.52)
+  );
+  color: #ffffff;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: #ffffff;
+    backdrop-filter: none !important;
+  }
+
+  .liquid-glass-dark {
+    background: #141418;
+    backdrop-filter: none !important;
   }
 }

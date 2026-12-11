@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronRight, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import {
   menuCategoryList,
   menuSearchPlaceholders,
@@ -85,103 +85,102 @@ export function MenuClient() {
         </div>
       </section>
 
-      {/* Vertical Category List (52px rows, 1px dividers) */}
-      <section aria-label="Categories" className="container pt-2">
-        <ul className="divide-y divide-gray-200 border-b border-gray-200">
+      {/* Category Image Cards */}
+      <section aria-label="Categories" className="container pt-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
           {menuCategoryList.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const isExpanded = openAccordionId === item.id;
             const isSelected = selectedRowId === item.id;
 
-            if (hasChildren && item.children) {
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    aria-expanded={isExpanded}
-                    onClick={() => {
-                      setSelectedRowId(item.id);
-                      setOpenAccordionId(isExpanded ? null : item.id);
-                    }}
-                    className={cn(
-                      "flex min-h-[52px] w-full items-center justify-between px-2 text-left text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-gray-50 cursor-pointer",
-                      isSelected && "bg-gray-100"
-                    )}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span>{item.label}</span>
-                      {item.badge && (
-                        <Badge variant={item.badge.variant}>
-                          {item.badge.text}
-                        </Badge>
-                      )}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "h-4 w-4 text-gray-700 transition-transform duration-200",
-                        isExpanded && "rotate-180"
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.ul
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="overflow-hidden bg-gray-50 border-t border-gray-200"
-                      >
-                        {item.children.map((sub) => (
-                          <li key={sub.id} className="border-b border-gray-200 last:border-b-0">
-                            <Link
-                              href={sub.href}
-                              className="flex min-h-12 items-center justify-between pl-6 pr-2 text-sm text-gray-800 hover:bg-gray-100 hover:text-black"
-                            >
-                              <span>{sub.label}</span>
-                              <ChevronRight
-                                className="h-4 w-4 text-gray-500"
-                                aria-hidden="true"
-                              />
-                            </Link>
-                          </li>
-                        ))}
-                      </motion.ul>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            }
-
             return (
-              <li key={item.id}>
+              <div
+                key={item.id}
+                className={cn(
+                  "flex flex-col overflow-hidden rounded-[2px] border border-gray-200 bg-white transition-colors",
+                  isSelected && "border-black"
+                )}
+              >
                 <Link
                   href={item.href}
                   onClick={() => setSelectedRowId(item.id)}
-                  className={cn(
-                    "flex min-h-[52px] items-center justify-between px-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-gray-50",
-                    isSelected && "bg-gray-100"
-                  )}
+                  className="group relative aspect-[4/5] w-full overflow-hidden bg-gray-100"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span>{item.label}</span>
-                    {item.badge && (
+                  {item.image && (
+                    <Image
+                      src={item.image}
+                      alt={item.label}
+                      fill
+                      sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 20vw"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  )}
+                  {item.badge && (
+                    <span className="absolute left-2 top-2 z-10">
                       <Badge variant={item.badge.variant}>
                         {item.badge.text}
                       </Badge>
-                    )}
-                  </span>
-                  <ChevronRight
-                    className="h-4 w-4 text-gray-500"
-                    aria-hidden="true"
-                  />
+                    </span>
+                  )}
                 </Link>
-              </li>
+
+                {!hasChildren ? (
+                  <Link
+                    href={item.href}
+                    onClick={() => setSelectedRowId(item.id)}
+                    className="flex min-h-11 items-center px-3 py-2 text-xs font-bold uppercase tracking-wider text-black hover:text-accent"
+                  >
+                    <span className="truncate">{item.label}</span>
+                  </Link>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => {
+                        setSelectedRowId(item.id);
+                        setOpenAccordionId(isExpanded ? null : item.id);
+                      }}
+                      className="flex min-h-11 w-full items-center justify-between px-3 py-2 text-left text-xs font-bold uppercase tracking-wider text-black hover:text-accent cursor-pointer"
+                    >
+                      <span className="truncate">{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-gray-600 transition-transform duration-200",
+                          isExpanded && "rotate-180"
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isExpanded && item.children && (
+                        <motion.ul
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="overflow-hidden border-t border-gray-100 bg-gray-50 px-3 py-1"
+                        >
+                          {item.children.map((sub) => (
+                            <li key={sub.id}>
+                              <Link
+                                href={sub.href}
+                                className="flex min-h-9 items-center text-xs font-medium text-gray-700 hover:text-black"
+                              >
+                                {sub.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </>
+                )}
+              </div>
             );
           })}
-        </ul>
+        </div>
       </section>
     </main>
   );
