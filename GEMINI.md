@@ -5,7 +5,7 @@ description: Project rules and working guidelines for the customer-side men's fa
 # Project Rules
 
 - **Project**: Mobile-first men's fashion e-commerce storefront, customer side only. All customer-side code goes in `storefront/`.
-- **Brand**: `[BRAND]`. Original name, logo, and copy; never use another brand's assets.
+- **Brand**: `Cimarro`. Original name, logo, and copy; never use another brand's assets.
 - **Stack**: Next.js App Router, TypeScript strict, Tailwind CSS, shadcn/ui, Framer Motion, lucide-react, Zustand, Zod.
 - **Design target**: 390px phone first, then tablet and desktop.
 - **Style**: Minimal, editorial, high-contrast, Apple-native feel.

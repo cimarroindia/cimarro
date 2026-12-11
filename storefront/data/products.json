@@ -1,0 +1,3882 @@
+[
+  {
+    "id": "prod-001",
+    "slug": "solis-crisp-poplin-shirt",
+    "name": "Solis Crisp Poplin Shirt",
+    "description": "Long-staple 2-ply cotton poplin with mother-of-pearl buttons and a clean curved hem.",
+    "price": 1899,
+    "mrp": 2499,
+    "discountPercent": 24,
+    "images": [
+      "https://picsum.photos/seed/solis-crisp-poplin-shirt-1/600/800",
+      "https://picsum.photos/seed/solis-crisp-poplin-shirt-2/600/800",
+      "https://picsum.photos/seed/solis-crisp-poplin-shirt-3/600/800"
+    ],
+    "category": "shirts",
+    "subCategory": "Formal & Casual",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 9
+      },
+      {
+        "size": "M",
+        "stock": 14
+      },
+      {
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "size": "XXL",
+        "stock": 11
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Giza Cotton Poplin",
+    "fit": "Tailored Fit",
+    "rating": 4.1,
+    "tags": [
+      "shirts",
+      "tailored",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-002",
+    "slug": "kochi-slub-oxford-shirt",
+    "name": "Kochi Slub Oxford Shirt",
+    "description": "Garment-washed Oxford weave with a soft button-down collar and box pleat.",
+    "price": 1699,
+    "mrp": 2199,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/kochi-slub-oxford-shirt-1/600/800",
+      "https://picsum.photos/seed/kochi-slub-oxford-shirt-2/600/800",
+      "https://picsum.photos/seed/kochi-slub-oxford-shirt-3/600/800"
+    ],
+    "category": "shirts",
+    "subCategory": "Casual Shirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 7
+      },
+      {
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "size": "L",
+        "stock": 4
+      },
+      {
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "size": "XXL",
+        "stock": 14
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "100% Organic Oxford Cotton",
+    "fit": "Regular Fit",
+    "rating": 4.2,
+    "tags": [
+      "shirts",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-003",
+    "slug": "alibaug-cuban-collar-shirt",
+    "name": "Alibaug Cuban Collar Shirt",
+    "description": "Open-neck resort silhouette in breathable viscose-linen blend.",
+    "price": 1499,
+    "mrp": 1999,
+    "discountPercent": 25,
+    "images": [
+      "https://picsum.photos/seed/alibaug-cuban-collar-shirt-1/600/800",
+      "https://picsum.photos/seed/alibaug-cuban-collar-shirt-2/600/800",
+      "https://picsum.photos/seed/alibaug-cuban-collar-shirt-3/600/800"
+    ],
+    "category": "shirts",
+    "subCategory": "Resort Shirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 10
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "55% Linen, 45% Viscose",
+    "fit": "Relaxed Fit",
+    "rating": 4.3,
+    "tags": [
+      "shirts",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-004",
+    "slug": "deccan-twill-overshirt",
+    "name": "Deccan Twill Overshirt",
+    "description": "Structured brushed cotton twill designed for effortless layering.",
+    "price": 2499,
+    "mrp": 3299,
+    "discountPercent": 24,
+    "images": [
+      "https://picsum.photos/seed/deccan-twill-overshirt-1/600/800",
+      "https://picsum.photos/seed/deccan-twill-overshirt-2/600/800",
+      "https://picsum.photos/seed/deccan-twill-overshirt-3/600/800"
+    ],
+    "category": "shirts",
+    "subCategory": "Overshirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 0
+      },
+      {
+        "size": "XXL",
+        "stock": 20
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "100% Brushed Cotton Twill",
+    "fit": "Boxy Fit",
+    "rating": 4.4,
+    "tags": [
+      "shirts",
+      "boxy",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-005",
+    "slug": "bandra-mandarin-collar-shirt",
+    "name": "Bandra Mandarin Collar Shirt",
+    "description": "Minimalist stand collar shirt with concealed placket and crisp cuffs.",
+    "price": 1799,
+    "mrp": 2299,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/bandra-mandarin-collar-shirt-1/600/800",
+      "https://picsum.photos/seed/bandra-mandarin-collar-shirt-2/600/800",
+      "https://picsum.photos/seed/bandra-mandarin-collar-shirt-3/600/800"
+    ],
+    "category": "shirts",
+    "subCategory": "Formal & Casual",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 21
+      },
+      {
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "size": "L",
+        "stock": 0
+      },
+      {
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "size": "XXL",
+        "stock": 5
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "100% Supima Cotton",
+    "fit": "Slim Fit",
+    "rating": 4.5,
+    "tags": [
+      "shirts",
+      "slim",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-006",
+    "slug": "udaipur-textured-dobby-shirt",
+    "name": "Udaipur Textured Dobby Shirt",
+    "description": "Subtle micro-dobby weave offering airy texture from morning to night.",
+    "price": 1999,
+    "mrp": 2699,
+    "discountPercent": 26,
+    "images": [
+      "https://picsum.photos/seed/udaipur-textured-dobby-shirt-1/600/800",
+      "https://picsum.photos/seed/udaipur-textured-dobby-shirt-2/600/800",
+      "https://picsum.photos/seed/udaipur-textured-dobby-shirt-3/600/800"
+    ],
+    "category": "shirts",
+    "subCategory": "Casual Shirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 19
+      },
+      {
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "size": "L",
+        "stock": 16
+      },
+      {
+        "size": "XL",
+        "stock": 21
+      },
+      {
+        "size": "XXL",
+        "stock": 8
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% Combed Cotton Dobby",
+    "fit": "Regular Fit",
+    "rating": 4.6,
+    "tags": [
+      "shirts",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-007",
+    "slug": "cimarro-core-240gsm-tee",
+    "name": "Cimarro Core 240GSM Tee",
+    "description": "Heavyweight single-jersey tee with a thick ribbed collar that holds its shape.",
+    "price": 799,
+    "mrp": 999,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/cimarro-core-240gsm-tee-1/600/800",
+      "https://picsum.photos/seed/cimarro-core-240gsm-tee-2/600/800",
+      "https://picsum.photos/seed/cimarro-core-240gsm-tee-3/600/800"
+    ],
+    "category": "t-shirts",
+    "subCategory": "Essential Tees",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 4
+      },
+      {
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "size": "M",
+        "stock": 14
+      },
+      {
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "size": "XXL",
+        "stock": 11
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "100% Combed Cotton (240 GSM)",
+    "fit": "Relaxed Fit",
+    "rating": 4.7,
+    "tags": [
+      "t-shirts",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-008",
+    "slug": "supima-crewneck-tee",
+    "name": "Supima Crewneck Tee",
+    "description": "Silky-smooth extra-long staple Supima cotton with tonal stitching.",
+    "price": 999,
+    "mrp": 1299,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/supima-crewneck-tee-1/600/800",
+      "https://picsum.photos/seed/supima-crewneck-tee-2/600/800",
+      "https://picsum.photos/seed/supima-crewneck-tee-3/600/800"
+    ],
+    "category": "t-shirts",
+    "subCategory": "Essential Tees",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "size": "L",
+        "stock": 4
+      },
+      {
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "size": "XXL",
+        "stock": 14
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "100% Supima Cotton (190 GSM)",
+    "fit": "Regular Fit",
+    "rating": 4.8,
+    "tags": [
+      "t-shirts",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-009",
+    "slug": "studio-drop-shoulder-tee",
+    "name": "Studio Drop-Shoulder Tee",
+    "description": "Architectural boxy cut with slightly elongated sleeves and crisp drape.",
+    "price": 1099,
+    "mrp": 1499,
+    "discountPercent": 27,
+    "images": [
+      "https://picsum.photos/seed/studio-drop-shoulder-tee-1/600/800",
+      "https://picsum.photos/seed/studio-drop-shoulder-tee-2/600/800",
+      "https://picsum.photos/seed/studio-drop-shoulder-tee-3/600/800"
+    ],
+    "category": "t-shirts",
+    "subCategory": "Boxy Tees",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 10
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "size": "XXL",
+        "stock": 17
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Organic Cotton (260 GSM)",
+    "fit": "Boxy Fit",
+    "rating": 4.9,
+    "tags": [
+      "t-shirts",
+      "boxy",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-010",
+    "slug": "malabar-waffle-henley",
+    "name": "Malabar Waffle Henley",
+    "description": "Three-button placket henley in breathable micro-waffle knit.",
+    "price": 1199,
+    "mrp": 1599,
+    "discountPercent": 25,
+    "images": [
+      "https://picsum.photos/seed/malabar-waffle-henley-1/600/800",
+      "https://picsum.photos/seed/malabar-waffle-henley-2/600/800",
+      "https://picsum.photos/seed/malabar-waffle-henley-3/600/800"
+    ],
+    "category": "t-shirts",
+    "subCategory": "Henleys",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 15
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "100% Cotton Waffle",
+    "fit": "Regular Fit",
+    "rating": 4.1,
+    "tags": [
+      "t-shirts",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-011",
+    "slug": "monolith-back-print-tee",
+    "name": "Monolith Back-Print Tee",
+    "description": "Subtle tonal typographic back print on matte enzyme-washed jersey.",
+    "price": 1149,
+    "mrp": 1499,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/monolith-back-print-tee-1/600/800",
+      "https://picsum.photos/seed/monolith-back-print-tee-2/600/800",
+      "https://picsum.photos/seed/monolith-back-print-tee-3/600/800"
+    ],
+    "category": "t-shirts",
+    "subCategory": "Graphic & Minimal",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 21
+      },
+      {
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "size": "XL",
+        "stock": 0
+      },
+      {
+        "size": "XXL",
+        "stock": 5
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "100% Cotton (230 GSM)",
+    "fit": "Relaxed Fit",
+    "rating": 4.2,
+    "tags": [
+      "t-shirts",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-012",
+    "slug": "everyday-ribbed-tank",
+    "name": "Everyday Ribbed Tank",
+    "description": "Clean-cut ribbed undershirt and summer layering essential.",
+    "price": 499,
+    "mrp": 699,
+    "discountPercent": 29,
+    "images": [
+      "https://picsum.photos/seed/everyday-ribbed-tank-1/600/800",
+      "https://picsum.photos/seed/everyday-ribbed-tank-2/600/800",
+      "https://picsum.photos/seed/everyday-ribbed-tank-3/600/800"
+    ],
+    "category": "t-shirts",
+    "subCategory": "Essential Tees",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 19
+      },
+      {
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "size": "L",
+        "stock": 0
+      },
+      {
+        "size": "XL",
+        "stock": 21
+      },
+      {
+        "size": "XXL",
+        "stock": 8
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "95% Cotton, 5% Elastane",
+    "fit": "Slim Fit",
+    "rating": 4.3,
+    "tags": [
+      "t-shirts",
+      "slim",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-013",
+    "slug": "riviera-johnny-collar-polo",
+    "name": "Riviera Johnny Collar Polo",
+    "description": "Buttonless open-placket knit polo with fine ribbed hem and cuffs.",
+    "price": 1899,
+    "mrp": 2499,
+    "discountPercent": 24,
+    "images": [
+      "https://picsum.photos/seed/riviera-johnny-collar-polo-1/600/800",
+      "https://picsum.photos/seed/riviera-johnny-collar-polo-2/600/800",
+      "https://picsum.photos/seed/riviera-johnny-collar-polo-3/600/800"
+    ],
+    "category": "polos",
+    "subCategory": "Knit Polos",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 4
+      },
+      {
+        "size": "S",
+        "stock": 9
+      },
+      {
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "size": "XXL",
+        "stock": 11
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "100% Mercerized Cotton Knit",
+    "fit": "Tailored Fit",
+    "rating": 4.4,
+    "tags": [
+      "polos",
+      "tailored",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-014",
+    "slug": "classic-pique-everyday-polo",
+    "name": "Classic Pique Everyday Polo",
+    "description": "Breathable honeycomb pique with flat-knit collar and side vents.",
+    "price": 1399,
+    "mrp": 1799,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/classic-pique-everyday-polo-1/600/800",
+      "https://picsum.photos/seed/classic-pique-everyday-polo-2/600/800",
+      "https://picsum.photos/seed/classic-pique-everyday-polo-3/600/800"
+    ],
+    "category": "polos",
+    "subCategory": "Pique Polos",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 7
+      },
+      {
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "size": "L",
+        "stock": 4
+      },
+      {
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "size": "XXL",
+        "stock": 14
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% Combed Cotton Pique",
+    "fit": "Regular Fit",
+    "rating": 4.5,
+    "tags": [
+      "polos",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-015",
+    "slug": "colaba-tipped-knit-polo",
+    "name": "Colaba Tipped Knit Polo",
+    "description": "Contrast collar tipping on a lightweight 14-gauge cotton knit.",
+    "price": 1999,
+    "mrp": 2599,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/colaba-tipped-knit-polo-1/600/800",
+      "https://picsum.photos/seed/colaba-tipped-knit-polo-2/600/800",
+      "https://picsum.photos/seed/colaba-tipped-knit-polo-3/600/800"
+    ],
+    "category": "polos",
+    "subCategory": "Knit Polos",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "size": "XXL",
+        "stock": 17
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "100% Fine Cotton Knit",
+    "fit": "Slim Fit",
+    "rating": 4.6,
+    "tags": [
+      "polos",
+      "slim",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-016",
+    "slug": "quarter-zip-mercerized-polo",
+    "name": "Quarter-Zip Mercerized Polo",
+    "description": "Matte gunmetal zip placket on lustrous double-mercerized jersey.",
+    "price": 2199,
+    "mrp": 2799,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/quarter-zip-mercerized-polo-1/600/800",
+      "https://picsum.photos/seed/quarter-zip-mercerized-polo-2/600/800",
+      "https://picsum.photos/seed/quarter-zip-mercerized-polo-3/600/800"
+    ],
+    "category": "polos",
+    "subCategory": "Zip Polos",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 15
+      },
+      {
+        "size": "XXL",
+        "stock": 20
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "100% Mercerized Cotton",
+    "fit": "Tailored Fit",
+    "rating": 4.7,
+    "tags": [
+      "polos",
+      "tailored",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-017",
+    "slug": "long-sleeve-pique-polo",
+    "name": "Long-Sleeve Pique Polo",
+    "description": "Transitional long-sleeve polo with structured collar stand.",
+    "price": 1699,
+    "mrp": 2199,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/long-sleeve-pique-polo-1/600/800",
+      "https://picsum.photos/seed/long-sleeve-pique-polo-2/600/800",
+      "https://picsum.photos/seed/long-sleeve-pique-polo-3/600/800"
+    ],
+    "category": "polos",
+    "subCategory": "Pique Polos",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 21
+      },
+      {
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Cotton Pique",
+    "fit": "Regular Fit",
+    "rating": 4.8,
+    "tags": [
+      "polos",
+      "regular",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-018",
+    "slug": "atelier-double-pleat-trouser",
+    "name": "Atelier Double-Pleat Trouser",
+    "description": "High-rise double-pleated trouser with crisp center crease and side adjusters.",
+    "price": 2799,
+    "mrp": 3499,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/atelier-double-pleat-trouser-1/600/800",
+      "https://picsum.photos/seed/atelier-double-pleat-trouser-2/600/800",
+      "https://picsum.photos/seed/atelier-double-pleat-trouser-3/600/800"
+    ],
+    "category": "trousers",
+    "subCategory": "Pleated Trousers",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 19
+      },
+      {
+        "size": "30",
+        "stock": 6
+      },
+      {
+        "size": "32",
+        "stock": 11
+      },
+      {
+        "size": "34",
+        "stock": 16
+      },
+      {
+        "size": "36",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "72% Polyester, 24% Viscose, 4% Elastane",
+    "fit": "Relaxed Tapered",
+    "rating": 4.9,
+    "tags": [
+      "trousers",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-019",
+    "slug": "worli-cropped-tailored-pant",
+    "name": "Worli Cropped Tailored Pant",
+    "description": "Clean ankle-grazing cut built for sneakers or loafers.",
+    "price": 2499,
+    "mrp": 3199,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/worli-cropped-tailored-pant-1/600/800",
+      "https://picsum.photos/seed/worli-cropped-tailored-pant-2/600/800",
+      "https://picsum.photos/seed/worli-cropped-tailored-pant-3/600/800"
+    ],
+    "category": "trousers",
+    "subCategory": "Tailored Trousers",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 4
+      },
+      {
+        "size": "30",
+        "stock": 9
+      },
+      {
+        "size": "32",
+        "stock": 14
+      },
+      {
+        "size": "34",
+        "stock": 0
+      },
+      {
+        "size": "36",
+        "stock": 6
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "68% Cotton, 29% Nylon, 3% Elastane",
+    "fit": "Slim Tapered",
+    "rating": 4.1,
+    "tags": [
+      "trousers",
+      "slim",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-020",
+    "slug": "ease-elasticated-wool-blend-pant",
+    "name": "Ease Elasticated Wool-Blend Pant",
+    "description": "Internal drawcord waist meets structured suiting drape.",
+    "price": 2599,
+    "mrp": 3299,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/ease-elasticated-wool-blend-pant-1/600/800",
+      "https://picsum.photos/seed/ease-elasticated-wool-blend-pant-2/600/800",
+      "https://picsum.photos/seed/ease-elasticated-wool-blend-pant-3/600/800"
+    ],
+    "category": "trousers",
+    "subCategory": "Drawstring Pants",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 7
+      },
+      {
+        "size": "30",
+        "stock": 12
+      },
+      {
+        "size": "32",
+        "stock": 0
+      },
+      {
+        "size": "34",
+        "stock": 4
+      },
+      {
+        "size": "36",
+        "stock": 9
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "55% Wool, 43% Polyester, 2% Elastane",
+    "fit": "Relaxed Fit",
+    "rating": 4.2,
+    "tags": [
+      "trousers",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-021",
+    "slug": "transit-tailored-utility-pant",
+    "name": "Transit Tailored Utility Pant",
+    "description": "Concealed bellows pockets on a clean minimalist silhouette.",
+    "price": 2699,
+    "mrp": 3499,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/transit-tailored-utility-pant-1/600/800",
+      "https://picsum.photos/seed/transit-tailored-utility-pant-2/600/800",
+      "https://picsum.photos/seed/transit-tailored-utility-pant-3/600/800"
+    ],
+    "category": "trousers",
+    "subCategory": "Cargo & Utility",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 10
+      },
+      {
+        "size": "30",
+        "stock": 0
+      },
+      {
+        "size": "32",
+        "stock": 20
+      },
+      {
+        "size": "34",
+        "stock": 7
+      },
+      {
+        "size": "36",
+        "stock": 12
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "98% Cotton Ripstop, 2% Elastane",
+    "fit": "Straight Fit",
+    "rating": 4.3,
+    "tags": [
+      "trousers",
+      "straight",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-022",
+    "slug": "gurkha-high-waist-trouser",
+    "name": "Gurkha High-Waist Trouser",
+    "description": "Extended double-buckle waistband with deep front pleats.",
+    "price": 2999,
+    "mrp": 3899,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/gurkha-high-waist-trouser-1/600/800",
+      "https://picsum.photos/seed/gurkha-high-waist-trouser-2/600/800",
+      "https://picsum.photos/seed/gurkha-high-waist-trouser-3/600/800"
+    ],
+    "category": "trousers",
+    "subCategory": "Pleated Trousers",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 0
+      },
+      {
+        "size": "30",
+        "stock": 18
+      },
+      {
+        "size": "32",
+        "stock": 5
+      },
+      {
+        "size": "34",
+        "stock": 10
+      },
+      {
+        "size": "36",
+        "stock": 15
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% Cotton Cavalry Twill",
+    "fit": "Tailored Fit",
+    "rating": 4.4,
+    "tags": [
+      "trousers",
+      "tailored",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-023",
+    "slug": "lightweight-summer-suit-pant",
+    "name": "Lightweight Summer Suit Pant",
+    "description": "Breathable tropical weave trouser with half-lined knee.",
+    "price": 2399,
+    "mrp": 2999,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/lightweight-summer-suit-pant-1/600/800",
+      "https://picsum.photos/seed/lightweight-summer-suit-pant-2/600/800",
+      "https://picsum.photos/seed/lightweight-summer-suit-pant-3/600/800"
+    ],
+    "category": "trousers",
+    "subCategory": "Tailored Trousers",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 16
+      },
+      {
+        "size": "30",
+        "stock": 21
+      },
+      {
+        "size": "32",
+        "stock": 8
+      },
+      {
+        "size": "34",
+        "stock": 13
+      },
+      {
+        "size": "36",
+        "stock": 18
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "60% Linen, 40% Cotton",
+    "fit": "Regular Fit",
+    "rating": 4.5,
+    "tags": [
+      "trousers",
+      "regular",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-024",
+    "slug": "khar-raw-indigo-jean",
+    "name": "Khar Raw Indigo Jean",
+    "description": "13oz rigid-look stretch denim in deep unwashed indigo.",
+    "price": 2699,
+    "mrp": 3399,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/khar-raw-indigo-jean-1/600/800",
+      "https://picsum.photos/seed/khar-raw-indigo-jean-2/600/800",
+      "https://picsum.photos/seed/khar-raw-indigo-jean-3/600/800"
+    ],
+    "category": "denim",
+    "subCategory": "Straight Denim",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 19
+      },
+      {
+        "size": "30",
+        "stock": 6
+      },
+      {
+        "size": "32",
+        "stock": 11
+      },
+      {
+        "size": "34",
+        "stock": 16
+      },
+      {
+        "size": "36",
+        "stock": 21
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "99% Cotton, 1% Elastane (13oz)",
+    "fit": "Straight Fit",
+    "rating": 4.6,
+    "tags": [
+      "denim",
+      "straight",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-025",
+    "slug": "vintage-washed-wide-jean",
+    "name": "Vintage Washed Wide Jean",
+    "description": "90s-inspired relaxed leg with subtle enzyme stonewash.",
+    "price": 2899,
+    "mrp": 3699,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/vintage-washed-wide-jean-1/600/800",
+      "https://picsum.photos/seed/vintage-washed-wide-jean-2/600/800",
+      "https://picsum.photos/seed/vintage-washed-wide-jean-3/600/800"
+    ],
+    "category": "denim",
+    "subCategory": "Relaxed Denim",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 4
+      },
+      {
+        "size": "30",
+        "stock": 9
+      },
+      {
+        "size": "32",
+        "stock": 14
+      },
+      {
+        "size": "34",
+        "stock": 19
+      },
+      {
+        "size": "36",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Cotton Denim (13.5oz)",
+    "fit": "Relaxed Fit",
+    "rating": 4.7,
+    "tags": [
+      "denim",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-026",
+    "slug": "jet-black-stay-dark-jean",
+    "name": "Jet Black Stay-Dark Jean",
+    "description": "Reactive-dyed black denim engineered to resist fading.",
+    "price": 2499,
+    "mrp": 3199,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/jet-black-stay-dark-jean-1/600/800",
+      "https://picsum.photos/seed/jet-black-stay-dark-jean-2/600/800",
+      "https://picsum.photos/seed/jet-black-stay-dark-jean-3/600/800"
+    ],
+    "category": "denim",
+    "subCategory": "Slim Denim",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 7
+      },
+      {
+        "size": "30",
+        "stock": 12
+      },
+      {
+        "size": "32",
+        "stock": 17
+      },
+      {
+        "size": "34",
+        "stock": 0
+      },
+      {
+        "size": "36",
+        "stock": 9
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "98% Cotton, 2% Elastane (12oz)",
+    "fit": "Slim Tapered",
+    "rating": 4.8,
+    "tags": [
+      "denim",
+      "slim",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-027",
+    "slug": "ecru-selvedge-look-jean",
+    "name": "Ecru Selvedge-Look Jean",
+    "description": "Natural undyed ecru denim with antique brass hardware.",
+    "price": 2799,
+    "mrp": 3499,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/ecru-selvedge-look-jean-1/600/800",
+      "https://picsum.photos/seed/ecru-selvedge-look-jean-2/600/800",
+      "https://picsum.photos/seed/ecru-selvedge-look-jean-3/600/800"
+    ],
+    "category": "denim",
+    "subCategory": "Straight Denim",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 10
+      },
+      {
+        "size": "30",
+        "stock": 15
+      },
+      {
+        "size": "32",
+        "stock": 0
+      },
+      {
+        "size": "34",
+        "stock": 7
+      },
+      {
+        "size": "36",
+        "stock": 12
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "100% Cotton Twill Denim",
+    "fit": "Straight Fit",
+    "rating": 4.9,
+    "tags": [
+      "denim",
+      "straight",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-028",
+    "slug": "mid-blue-everyday-jean",
+    "name": "Mid-Blue Everyday Jean",
+    "description": "Soft-hand washed denim with subtle whiskering.",
+    "price": 2299,
+    "mrp": 2899,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/mid-blue-everyday-jean-1/600/800",
+      "https://picsum.photos/seed/mid-blue-everyday-jean-2/600/800",
+      "https://picsum.photos/seed/mid-blue-everyday-jean-3/600/800"
+    ],
+    "category": "denim",
+    "subCategory": "Slim Denim",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 13
+      },
+      {
+        "size": "30",
+        "stock": 0
+      },
+      {
+        "size": "32",
+        "stock": 5
+      },
+      {
+        "size": "34",
+        "stock": 10
+      },
+      {
+        "size": "36",
+        "stock": 15
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "98% Cotton, 2% Elastane",
+    "fit": "Slim Fit",
+    "rating": 4.1,
+    "tags": [
+      "denim",
+      "slim",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-029",
+    "slug": "indiranagar-stretch-chino",
+    "name": "Indiranagar Stretch Chino",
+    "description": "Four-way stretch peached cotton chino for all-day comfort.",
+    "price": 1899,
+    "mrp": 2399,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/indiranagar-stretch-chino-1/600/800",
+      "https://picsum.photos/seed/indiranagar-stretch-chino-2/600/800",
+      "https://picsum.photos/seed/indiranagar-stretch-chino-3/600/800"
+    ],
+    "category": "chinos",
+    "subCategory": "Stretch Chinos",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 0
+      },
+      {
+        "size": "30",
+        "stock": 21
+      },
+      {
+        "size": "32",
+        "stock": 8
+      },
+      {
+        "size": "34",
+        "stock": 13
+      },
+      {
+        "size": "36",
+        "stock": 18
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "97% Cotton, 3% Elastane",
+    "fit": "Slim Tapered",
+    "rating": 4.2,
+    "tags": [
+      "chinos",
+      "slim",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-030",
+    "slug": "heavy-twill-pleated-chino",
+    "name": "Heavy Twill Pleated Chino",
+    "description": "Substantial 310 GSM twill with relaxed thigh and clean hem.",
+    "price": 2099,
+    "mrp": 2699,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/heavy-twill-pleated-chino-1/600/800",
+      "https://picsum.photos/seed/heavy-twill-pleated-chino-2/600/800",
+      "https://picsum.photos/seed/heavy-twill-pleated-chino-3/600/800"
+    ],
+    "category": "chinos",
+    "subCategory": "Relaxed Chinos",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 19
+      },
+      {
+        "size": "30",
+        "stock": 6
+      },
+      {
+        "size": "32",
+        "stock": 11
+      },
+      {
+        "size": "34",
+        "stock": 16
+      },
+      {
+        "size": "36",
+        "stock": 21
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% Combed Cotton Twill",
+    "fit": "Relaxed Fit",
+    "rating": 4.3,
+    "tags": [
+      "chinos",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-031",
+    "slug": "garment-dyed-stone-chino",
+    "name": "Garment-Dyed Stone Chino",
+    "description": "Rich pigment-dyed finish with tonal horn buttons.",
+    "price": 1999,
+    "mrp": 2499,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/garment-dyed-stone-chino-1/600/800",
+      "https://picsum.photos/seed/garment-dyed-stone-chino-2/600/800",
+      "https://picsum.photos/seed/garment-dyed-stone-chino-3/600/800"
+    ],
+    "category": "chinos",
+    "subCategory": "Stretch Chinos",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 4
+      },
+      {
+        "size": "30",
+        "stock": 9
+      },
+      {
+        "size": "32",
+        "stock": 14
+      },
+      {
+        "size": "34",
+        "stock": 19
+      },
+      {
+        "size": "36",
+        "stock": 6
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "98% Cotton, 2% Elastane",
+    "fit": "Regular Fit",
+    "rating": 4.4,
+    "tags": [
+      "chinos",
+      "regular",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-032",
+    "slug": "navy-commuter-chino",
+    "name": "Navy Commuter Chino",
+    "description": "Water-repellent finish with hidden zip coin pocket.",
+    "price": 2199,
+    "mrp": 2799,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/navy-commuter-chino-1/600/800",
+      "https://picsum.photos/seed/navy-commuter-chino-2/600/800",
+      "https://picsum.photos/seed/navy-commuter-chino-3/600/800"
+    ],
+    "category": "chinos",
+    "subCategory": "Stretch Chinos",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 7
+      },
+      {
+        "size": "30",
+        "stock": 12
+      },
+      {
+        "size": "32",
+        "stock": 17
+      },
+      {
+        "size": "34",
+        "stock": 4
+      },
+      {
+        "size": "36",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "96% Cotton, 4% Elastane",
+    "fit": "Slim Fit",
+    "rating": 4.5,
+    "tags": [
+      "chinos",
+      "slim",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-033",
+    "slug": "olive-field-chino",
+    "name": "Olive Field Chino",
+    "description": "Durable military-inspired chino with reinforced pocket bags.",
+    "price": 2099,
+    "mrp": 2599,
+    "discountPercent": 19,
+    "images": [
+      "https://picsum.photos/seed/olive-field-chino-1/600/800",
+      "https://picsum.photos/seed/olive-field-chino-2/600/800",
+      "https://picsum.photos/seed/olive-field-chino-3/600/800"
+    ],
+    "category": "chinos",
+    "subCategory": "Relaxed Chinos",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 10
+      },
+      {
+        "size": "30",
+        "stock": 15
+      },
+      {
+        "size": "32",
+        "stock": 20
+      },
+      {
+        "size": "34",
+        "stock": 0
+      },
+      {
+        "size": "36",
+        "stock": 12
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Cotton Gabardine",
+    "fit": "Straight Fit",
+    "rating": 4.6,
+    "tags": [
+      "chinos",
+      "straight",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-034",
+    "slug": "workwear-canvas-chore-jacket",
+    "name": "Workwear Canvas Chore Jacket",
+    "description": "Boxy three-pocket chore coat in washed 11oz cotton duck canvas.",
+    "price": 3499,
+    "mrp": 4499,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/workwear-canvas-chore-jacket-1/600/800",
+      "https://picsum.photos/seed/workwear-canvas-chore-jacket-2/600/800",
+      "https://picsum.photos/seed/workwear-canvas-chore-jacket-3/600/800"
+    ],
+    "category": "outerwear",
+    "subCategory": "Chore Jackets",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 15
+      },
+      {
+        "size": "XXL",
+        "stock": 20
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "100% Cotton Duck Canvas",
+    "fit": "Boxy Fit",
+    "rating": 4.7,
+    "tags": [
+      "outerwear",
+      "boxy",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-035",
+    "slug": "matte-nylon-flight-bomber",
+    "name": "Matte Nylon Flight Bomber",
+    "description": "Water-resistant matte shell with two-way YKK metal zipper.",
+    "price": 3799,
+    "mrp": 4799,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/matte-nylon-flight-bomber-1/600/800",
+      "https://picsum.photos/seed/matte-nylon-flight-bomber-2/600/800",
+      "https://picsum.photos/seed/matte-nylon-flight-bomber-3/600/800"
+    ],
+    "category": "outerwear",
+    "subCategory": "Bombers",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "size": "XXL",
+        "stock": 5
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "100% Recycled Nylon",
+    "fit": "Regular Fit",
+    "rating": 4.8,
+    "tags": [
+      "outerwear",
+      "regular",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-036",
+    "slug": "classic-cotton-harrington",
+    "name": "Classic Cotton Harrington",
+    "description": "Stand collar with tonal check lining and raglan sleeves.",
+    "price": 3299,
+    "mrp": 4199,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/classic-cotton-harrington-1/600/800",
+      "https://picsum.photos/seed/classic-cotton-harrington-2/600/800",
+      "https://picsum.photos/seed/classic-cotton-harrington-3/600/800"
+    ],
+    "category": "outerwear",
+    "subCategory": "Harringtons",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "size": "L",
+        "stock": 16
+      },
+      {
+        "size": "XL",
+        "stock": 21
+      },
+      {
+        "size": "XXL",
+        "stock": 8
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "100% Water-Repellent Cotton",
+    "fit": "Tailored Fit",
+    "rating": 4.9,
+    "tags": [
+      "outerwear",
+      "tailored",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-037",
+    "slug": "suede-touch-shacket",
+    "name": "Suede-Touch Shacket",
+    "description": "Soft brushed micro-suede overshirt with snap closures.",
+    "price": 2999,
+    "mrp": 3799,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/suede-touch-shacket-1/600/800",
+      "https://picsum.photos/seed/suede-touch-shacket-2/600/800",
+      "https://picsum.photos/seed/suede-touch-shacket-3/600/800"
+    ],
+    "category": "outerwear",
+    "subCategory": "Overshirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 4
+      },
+      {
+        "size": "S",
+        "stock": 9
+      },
+      {
+        "size": "M",
+        "stock": 14
+      },
+      {
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "size": "XXL",
+        "stock": 11
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "92% Polyester, 8% Elastane",
+    "fit": "Relaxed Fit",
+    "rating": 4.1,
+    "tags": [
+      "outerwear",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-038",
+    "slug": "lightweight-linen-blazer",
+    "name": "Lightweight Linen Blazer",
+    "description": "Unstructured two-button summer blazer with patch pockets.",
+    "price": 3999,
+    "mrp": 4999,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/lightweight-linen-blazer-1/600/800",
+      "https://picsum.photos/seed/lightweight-linen-blazer-2/600/800",
+      "https://picsum.photos/seed/lightweight-linen-blazer-3/600/800"
+    ],
+    "category": "outerwear",
+    "subCategory": "Bombers",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 7
+      },
+      {
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "size": "L",
+        "stock": 4
+      },
+      {
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% European Linen",
+    "fit": "Tailored Fit",
+    "rating": 4.2,
+    "tags": [
+      "outerwear",
+      "tailored",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-039",
+    "slug": "fine-gauge-cotton-crewneck",
+    "name": "Fine-Gauge Cotton Crewneck",
+    "description": "12-gauge combed cotton sweater ideal for AC offices and cool evenings.",
+    "price": 2199,
+    "mrp": 2799,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/fine-gauge-cotton-crewneck-1/600/800",
+      "https://picsum.photos/seed/fine-gauge-cotton-crewneck-2/600/800",
+      "https://picsum.photos/seed/fine-gauge-cotton-crewneck-3/600/800"
+    ],
+    "category": "knitwear",
+    "subCategory": "Crewnecks",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 10
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 0
+      },
+      {
+        "size": "XXL",
+        "stock": 17
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "100% Combed Cotton",
+    "fit": "Regular Fit",
+    "rating": 4.3,
+    "tags": [
+      "knitwear",
+      "regular",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-040",
+    "slug": "ribbed-button-cardigan",
+    "name": "Ribbed Button Cardigan",
+    "description": "V-neck cardigan in lofty fisherman rib with horn-style buttons.",
+    "price": 2699,
+    "mrp": 3399,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/ribbed-button-cardigan-1/600/800",
+      "https://picsum.photos/seed/ribbed-button-cardigan-2/600/800",
+      "https://picsum.photos/seed/ribbed-button-cardigan-3/600/800"
+    ],
+    "category": "knitwear",
+    "subCategory": "Cardigans",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 0
+      },
+      {
+        "size": "XL",
+        "stock": 15
+      },
+      {
+        "size": "XXL",
+        "stock": 20
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "80% Cotton, 20% Merino Wool",
+    "fit": "Relaxed Fit",
+    "rating": 4.4,
+    "tags": [
+      "knitwear",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-041",
+    "slug": "textured-waffle-knit-sweater",
+    "name": "Textured Waffle Knit Sweater",
+    "description": "Breathable thermal-inspired knit with saddle shoulders.",
+    "price": 2399,
+    "mrp": 2999,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/textured-waffle-knit-sweater-1/600/800",
+      "https://picsum.photos/seed/textured-waffle-knit-sweater-2/600/800",
+      "https://picsum.photos/seed/textured-waffle-knit-sweater-3/600/800"
+    ],
+    "category": "knitwear",
+    "subCategory": "Sweater Polos",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 21
+      },
+      {
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "size": "XXL",
+        "stock": 5
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Organic Cotton",
+    "fit": "Regular Fit",
+    "rating": 4.5,
+    "tags": [
+      "knitwear",
+      "regular",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-042",
+    "slug": "merino-blend-mock-neck",
+    "name": "Merino-Blend Mock Neck",
+    "description": "Sleek mock-neck layer designed to sit cleanly under blazers.",
+    "price": 2499,
+    "mrp": 3199,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/merino-blend-mock-neck-1/600/800",
+      "https://picsum.photos/seed/merino-blend-mock-neck-2/600/800",
+      "https://picsum.photos/seed/merino-blend-mock-neck-3/600/800"
+    ],
+    "category": "knitwear",
+    "subCategory": "Crewnecks",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 19
+      },
+      {
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "size": "L",
+        "stock": 16
+      },
+      {
+        "size": "XL",
+        "stock": 21
+      },
+      {
+        "size": "XXL",
+        "stock": 8
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "50% Merino Wool, 50% Cotton",
+    "fit": "Slim Fit",
+    "rating": 4.6,
+    "tags": [
+      "knitwear",
+      "slim",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-043",
+    "slug": "minimalist-knit-sweater-vest",
+    "name": "Minimalist Knit Sweater Vest",
+    "description": "Sleeveless layering piece with deep V-neck and wide rib hem.",
+    "price": 1699,
+    "mrp": 2199,
+    "discountPercent": 23,
+    "images": [
+      "https://picsum.photos/seed/minimalist-knit-sweater-vest-1/600/800",
+      "https://picsum.photos/seed/minimalist-knit-sweater-vest-2/600/800",
+      "https://picsum.photos/seed/minimalist-knit-sweater-vest-3/600/800"
+    ],
+    "category": "knitwear",
+    "subCategory": "Vests",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 9
+      },
+      {
+        "size": "M",
+        "stock": 14
+      },
+      {
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "size": "XXL",
+        "stock": 11
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "100% Cotton Knit",
+    "fit": "Boxy Fit",
+    "rating": 4.7,
+    "tags": [
+      "knitwear",
+      "boxy",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-044",
+    "slug": "goa-100-flax-linen-shirt",
+    "name": "Goa 100% Flax Linen Shirt",
+    "description": "Pre-washed European flax that softens with every wear.",
+    "price": 2199,
+    "mrp": 2799,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/goa-100-flax-linen-shirt-1/600/800",
+      "https://picsum.photos/seed/goa-100-flax-linen-shirt-2/600/800",
+      "https://picsum.photos/seed/goa-100-flax-linen-shirt-3/600/800"
+    ],
+    "category": "linen-edit",
+    "subCategory": "Linen Shirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 7
+      },
+      {
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "size": "L",
+        "stock": 4
+      },
+      {
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "size": "XXL",
+        "stock": 14
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "100% European Flax Linen",
+    "fit": "Relaxed Fit",
+    "rating": 4.8,
+    "tags": [
+      "linen-edit",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-045",
+    "slug": "half-sleeve-linen-resort-shirt",
+    "name": "Half-Sleeve Linen Resort Shirt",
+    "description": "Breezy short-sleeve linen shirt with straight split hem.",
+    "price": 1799,
+    "mrp": 2299,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/half-sleeve-linen-resort-shirt-1/600/800",
+      "https://picsum.photos/seed/half-sleeve-linen-resort-shirt-2/600/800",
+      "https://picsum.photos/seed/half-sleeve-linen-resort-shirt-3/600/800"
+    ],
+    "category": "linen-edit",
+    "subCategory": "Linen Shirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 10
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "100% Pure Linen",
+    "fit": "Relaxed Fit",
+    "rating": 4.9,
+    "tags": [
+      "linen-edit",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-046",
+    "slug": "drawstring-linen-lounge-pant",
+    "name": "Drawstring Linen Lounge Pant",
+    "description": "Wide-leg breathable linen trouser with concealed drawstring.",
+    "price": 2299,
+    "mrp": 2899,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/drawstring-linen-lounge-pant-1/600/800",
+      "https://picsum.photos/seed/drawstring-linen-lounge-pant-2/600/800",
+      "https://picsum.photos/seed/drawstring-linen-lounge-pant-3/600/800"
+    ],
+    "category": "linen-edit",
+    "subCategory": "Linen Trousers",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 0
+      },
+      {
+        "size": "XXL",
+        "stock": 20
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% Pure Linen",
+    "fit": "Relaxed Fit",
+    "rating": 4.1,
+    "tags": [
+      "linen-edit",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-047",
+    "slug": "mandarin-linen-kurta-shirt",
+    "name": "Mandarin Linen Kurta Shirt",
+    "description": "Clean Indian-minimalist tunic collar in breathable natural linen.",
+    "price": 2099,
+    "mrp": 2699,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/mandarin-linen-kurta-shirt-1/600/800",
+      "https://picsum.photos/seed/mandarin-linen-kurta-shirt-2/600/800",
+      "https://picsum.photos/seed/mandarin-linen-kurta-shirt-3/600/800"
+    ],
+    "category": "linen-edit",
+    "subCategory": "Linen Shirts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 21
+      },
+      {
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "size": "L",
+        "stock": 0
+      },
+      {
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "size": "XXL",
+        "stock": 5
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "100% Pure Linen",
+    "fit": "Regular Fit",
+    "rating": 4.2,
+    "tags": [
+      "linen-edit",
+      "regular",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-048",
+    "slug": "tailored-linen-cotton-trouser",
+    "name": "Tailored Linen-Cotton Trouser",
+    "description": "Crease-resistant linen-cotton blend for summer weddings.",
+    "price": 2599,
+    "mrp": 3299,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/tailored-linen-cotton-trouser-1/600/800",
+      "https://picsum.photos/seed/tailored-linen-cotton-trouser-2/600/800",
+      "https://picsum.photos/seed/tailored-linen-cotton-trouser-3/600/800"
+    ],
+    "category": "linen-edit",
+    "subCategory": "Linen Trousers",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 19
+      },
+      {
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "stock": 0
+      },
+      {
+        "size": "L",
+        "stock": 16
+      },
+      {
+        "size": "XL",
+        "stock": 21
+      },
+      {
+        "size": "XXL",
+        "stock": 8
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "55% Linen, 45% Cotton",
+    "fit": "Tailored Fit",
+    "rating": 4.3,
+    "tags": [
+      "linen-edit",
+      "tailored",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-049",
+    "slug": "textured-waffle-co-ord-set",
+    "name": "Textured Waffle Co-Ord Set",
+    "description": "Matched camp-collar shirt and drawstring shorts in breathable waffle.",
+    "price": 2799,
+    "mrp": 3499,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/textured-waffle-co-ord-set-1/600/800",
+      "https://picsum.photos/seed/textured-waffle-co-ord-set-2/600/800",
+      "https://picsum.photos/seed/textured-waffle-co-ord-set-3/600/800"
+    ],
+    "category": "co-ords",
+    "subCategory": "Resort Sets",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 4
+      },
+      {
+        "size": "S",
+        "stock": 0
+      },
+      {
+        "size": "M",
+        "stock": 14
+      },
+      {
+        "size": "L",
+        "stock": 19
+      },
+      {
+        "size": "XL",
+        "stock": 6
+      },
+      {
+        "size": "XXL",
+        "stock": 11
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Cotton Waffle",
+    "fit": "Relaxed Fit",
+    "rating": 4.4,
+    "tags": [
+      "co-ords",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-050",
+    "slug": "twill-overshirt-pant-set",
+    "name": "Twill Overshirt & Pant Set",
+    "description": "Tonal structured cotton twill overshirt paired with straight trousers.",
+    "price": 3699,
+    "mrp": 4699,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/twill-overshirt-pant-set-1/600/800",
+      "https://picsum.photos/seed/twill-overshirt-pant-set-2/600/800",
+      "https://picsum.photos/seed/twill-overshirt-pant-set-3/600/800"
+    ],
+    "category": "co-ords",
+    "subCategory": "Utility Sets",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "stock": 17
+      },
+      {
+        "size": "L",
+        "stock": 4
+      },
+      {
+        "size": "XL",
+        "stock": 9
+      },
+      {
+        "size": "XXL",
+        "stock": 14
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "100% Cotton Twill",
+    "fit": "Relaxed Fit",
+    "rating": 4.5,
+    "tags": [
+      "co-ords",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-051",
+    "slug": "pure-linen-summer-co-ord",
+    "name": "Pure Linen Summer Co-Ord",
+    "description": "Breezy linen shirt and matching relaxed trouser set.",
+    "price": 3899,
+    "mrp": 4899,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/pure-linen-summer-co-ord-1/600/800",
+      "https://picsum.photos/seed/pure-linen-summer-co-ord-2/600/800",
+      "https://picsum.photos/seed/pure-linen-summer-co-ord-3/600/800"
+    ],
+    "category": "co-ords",
+    "subCategory": "Linen Sets",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 10
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "size": "XXL",
+        "stock": 17
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "100% European Linen",
+    "fit": "Relaxed Fit",
+    "rating": 4.6,
+    "tags": [
+      "co-ords",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-052",
+    "slug": "interlock-cotton-lounge-set",
+    "name": "Interlock Cotton Lounge Set",
+    "description": "Heavyweight double-knit tee and tapered lounge pants.",
+    "price": 2499,
+    "mrp": 3199,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/interlock-cotton-lounge-set-1/600/800",
+      "https://picsum.photos/seed/interlock-cotton-lounge-set-2/600/800",
+      "https://picsum.photos/seed/interlock-cotton-lounge-set-3/600/800"
+    ],
+    "category": "co-ords",
+    "subCategory": "Lounge Sets",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 15
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "100% Interlock Cotton",
+    "fit": "Regular Fit",
+    "rating": 4.7,
+    "tags": [
+      "co-ords",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-053",
+    "slug": "7-inch-tailored-chino-short",
+    "name": "7-Inch Tailored Chino Short",
+    "description": "Clean above-the-knee cut in garment-washed stretch twill.",
+    "price": 1299,
+    "mrp": 1699,
+    "discountPercent": 24,
+    "images": [
+      "https://picsum.photos/seed/7-inch-tailored-chino-short-1/600/800",
+      "https://picsum.photos/seed/7-inch-tailored-chino-short-2/600/800",
+      "https://picsum.photos/seed/7-inch-tailored-chino-short-3/600/800"
+    ],
+    "category": "shorts",
+    "subCategory": "Chino Shorts",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 16
+      },
+      {
+        "size": "30",
+        "stock": 21
+      },
+      {
+        "size": "32",
+        "stock": 8
+      },
+      {
+        "size": "34",
+        "stock": 13
+      },
+      {
+        "size": "36",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      }
+    ],
+    "fabric": "98% Cotton, 2% Elastane",
+    "fit": "Tailored Fit",
+    "rating": 4.8,
+    "tags": [
+      "shorts",
+      "tailored",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-054",
+    "slug": "linen-drawstring-summer-short",
+    "name": "Linen Drawstring Summer Short",
+    "description": "Elasticated waist with side-seam pockets in airy flax linen.",
+    "price": 1399,
+    "mrp": 1799,
+    "discountPercent": 22,
+    "images": [
+      "https://picsum.photos/seed/linen-drawstring-summer-short-1/600/800",
+      "https://picsum.photos/seed/linen-drawstring-summer-short-2/600/800",
+      "https://picsum.photos/seed/linen-drawstring-summer-short-3/600/800"
+    ],
+    "category": "shorts",
+    "subCategory": "Linen Shorts",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 19
+      },
+      {
+        "size": "30",
+        "stock": 6
+      },
+      {
+        "size": "32",
+        "stock": 11
+      },
+      {
+        "size": "34",
+        "stock": 0
+      },
+      {
+        "size": "36",
+        "stock": 21
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      }
+    ],
+    "fabric": "100% Pure Linen",
+    "fit": "Relaxed Fit",
+    "rating": 4.9,
+    "tags": [
+      "shorts",
+      "relaxed",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-055",
+    "slug": "pleated-cargo-short",
+    "name": "Pleated Cargo Short",
+    "description": "Minimalist bellow pockets with concealed snap flaps.",
+    "price": 1599,
+    "mrp": 1999,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/pleated-cargo-short-1/600/800",
+      "https://picsum.photos/seed/pleated-cargo-short-2/600/800",
+      "https://picsum.photos/seed/pleated-cargo-short-3/600/800"
+    ],
+    "category": "shorts",
+    "subCategory": "Utility Shorts",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 4
+      },
+      {
+        "size": "30",
+        "stock": 9
+      },
+      {
+        "size": "32",
+        "stock": 0
+      },
+      {
+        "size": "34",
+        "stock": 19
+      },
+      {
+        "size": "36",
+        "stock": 6
+      }
+    ],
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      }
+    ],
+    "fabric": "100% Cotton Ripstop",
+    "fit": "Relaxed Fit",
+    "rating": 4.1,
+    "tags": [
+      "shorts",
+      "relaxed",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-056",
+    "slug": "french-terry-sweat-short",
+    "name": "French Terry Sweat Short",
+    "description": "320 GSM loopback terry with raw-edge finish and deep pockets.",
+    "price": 1099,
+    "mrp": 1399,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/french-terry-sweat-short-1/600/800",
+      "https://picsum.photos/seed/french-terry-sweat-short-2/600/800",
+      "https://picsum.photos/seed/french-terry-sweat-short-3/600/800"
+    ],
+    "category": "shorts",
+    "subCategory": "Lounge Shorts",
+    "sizes": [
+      {
+        "size": "28",
+        "stock": 7
+      },
+      {
+        "size": "30",
+        "stock": 0
+      },
+      {
+        "size": "32",
+        "stock": 17
+      },
+      {
+        "size": "34",
+        "stock": 4
+      },
+      {
+        "size": "36",
+        "stock": 9
+      }
+    ],
+    "colors": [
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      },
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      }
+    ],
+    "fabric": "100% Combed Cotton Terry",
+    "fit": "Regular Fit",
+    "rating": 4.2,
+    "tags": [
+      "shorts",
+      "regular",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-057",
+    "slug": "full-grain-bridle-leather-belt",
+    "name": "Full-Grain Bridle Leather Belt",
+    "description": "Vegetable-tanned leather belt with brushed nickel roller buckle.",
+    "price": 1499,
+    "mrp": 1899,
+    "discountPercent": 21,
+    "images": [
+      "https://picsum.photos/seed/full-grain-bridle-leather-belt-1/600/800",
+      "https://picsum.photos/seed/full-grain-bridle-leather-belt-2/600/800",
+      "https://picsum.photos/seed/full-grain-bridle-leather-belt-3/600/800"
+    ],
+    "category": "accessories",
+    "subCategory": "Belts",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 0
+      },
+      {
+        "size": "S",
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "stock": 7
+      },
+      {
+        "size": "XL",
+        "stock": 12
+      },
+      {
+        "size": "XXL",
+        "stock": 17
+      }
+    ],
+    "colors": [
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      },
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      }
+    ],
+    "fabric": "100% Full-Grain Leather",
+    "fit": "Standard",
+    "rating": 4.3,
+    "tags": [
+      "accessories",
+      "standard",
+      "editorial"
+    ],
+    "isNew": true,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-058",
+    "slug": "unstructured-cotton-twill-cap",
+    "name": "Unstructured Cotton Twill Cap",
+    "description": "6-panel low-profile cap with tonal embroidered Cimarro crest.",
+    "price": 799,
+    "mrp": 999,
+    "discountPercent": 20,
+    "images": [
+      "https://picsum.photos/seed/unstructured-cotton-twill-cap-1/600/800",
+      "https://picsum.photos/seed/unstructured-cotton-twill-cap-2/600/800",
+      "https://picsum.photos/seed/unstructured-cotton-twill-cap-3/600/800"
+    ],
+    "category": "accessories",
+    "subCategory": "Headwear",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 13
+      },
+      {
+        "size": "S",
+        "stock": 18
+      },
+      {
+        "size": "M",
+        "stock": 5
+      },
+      {
+        "size": "L",
+        "stock": 10
+      },
+      {
+        "size": "XL",
+        "stock": 15
+      },
+      {
+        "size": "XXL",
+        "stock": 20
+      }
+    ],
+    "colors": [
+      {
+        "name": "Chalk White",
+        "hex": "#F5F5F3"
+      },
+      {
+        "name": "Olive Moss",
+        "hex": "#4B563C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      }
+    ],
+    "fabric": "100% Brushed Cotton Twill",
+    "fit": "One Size",
+    "rating": 4.4,
+    "tags": [
+      "accessories",
+      "one",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": true
+  },
+  {
+    "id": "prod-059",
+    "slug": "3-pack-ribbed-combed-socks",
+    "name": "3-Pack Ribbed Combed Socks",
+    "description": "Cushioned sole crew socks in monochrome editorial tones.",
+    "price": 599,
+    "mrp": 799,
+    "discountPercent": 25,
+    "images": [
+      "https://picsum.photos/seed/3-pack-ribbed-combed-socks-1/600/800",
+      "https://picsum.photos/seed/3-pack-ribbed-combed-socks-2/600/800",
+      "https://picsum.photos/seed/3-pack-ribbed-combed-socks-3/600/800"
+    ],
+    "category": "accessories",
+    "subCategory": "Socks",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 16
+      },
+      {
+        "size": "S",
+        "stock": 21
+      },
+      {
+        "size": "M",
+        "stock": 8
+      },
+      {
+        "size": "L",
+        "stock": 13
+      },
+      {
+        "size": "XL",
+        "stock": 18
+      },
+      {
+        "size": "XXL",
+        "stock": 0
+      }
+    ],
+    "colors": [
+      {
+        "name": "Warm Sand",
+        "hex": "#D8CBB8"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E8552D"
+      },
+      {
+        "name": "Indigo Wash",
+        "hex": "#2C4257"
+      }
+    ],
+    "fabric": "85% Combed Cotton, 15% Nylon",
+    "fit": "Free Size",
+    "rating": 4.5,
+    "tags": [
+      "accessories",
+      "free",
+      "editorial"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  },
+  {
+    "id": "prod-060",
+    "slug": "heavy-canvas-market-tote",
+    "name": "Heavy Canvas Market Tote",
+    "description": "16oz organic cotton canvas tote with internal laptop sleeve.",
+    "price": 1299,
+    "mrp": 1699,
+    "discountPercent": 24,
+    "images": [
+      "https://picsum.photos/seed/heavy-canvas-market-tote-1/600/800",
+      "https://picsum.photos/seed/heavy-canvas-market-tote-2/600/800",
+      "https://picsum.photos/seed/heavy-canvas-market-tote-3/600/800"
+    ],
+    "category": "accessories",
+    "subCategory": "Bags",
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 19
+      },
+      {
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "size": "L",
+        "stock": 16
+      },
+      {
+        "size": "XL",
+        "stock": 0
+      },
+      {
+        "size": "XXL",
+        "stock": 8
+      }
+    ],
+    "colors": [
+      {
+        "name": "Slate Navy",
+        "hex": "#1F2A3C"
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#383838"
+      },
+      {
+        "name": "Obsidian Black",
+        "hex": "#111111"
+      }
+    ],
+    "fabric": "100% 16oz Organic Canvas",
+    "fit": "Standard",
+    "rating": 4.6,
+    "tags": [
+      "accessories",
+      "standard",
+      "everyday"
+    ],
+    "isNew": false,
+    "isBestseller": false
+  }
+]

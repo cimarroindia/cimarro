@@ -1,0 +1,357 @@
+openapi: 3.1.0
+info:
+  title: Cimarro Storefront API
+  version: 1.0.0
+  description: REST API contract for the Cimarro mobile-first men's fashion storefront.
+servers:
+  - url: https://api.cimarro.in/v1
+    description: Production API
+  - url: http://localhost:4000/v1
+    description: Local Backend
+
+paths:
+  /home:
+    get:
+      summary: Get CMS/admin-driven home page banners, editorial blocks, and trending tabs
+      responses:
+        "200":
+          description: Home page payload
+
+  /products:
+    get:
+      summary: List products with filtering, sorting, search, and pagination
+      parameters:
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: sizes
+          schema: { type: string }
+        - in: query
+          name: colors
+          schema: { type: string }
+        - in: query
+          name: minPrice
+          schema: { type: integer }
+        - in: query
+          name: maxPrice
+          schema: { type: integer }
+        - in: query
+          name: minDiscount
+          schema: { type: integer }
+        - in: query
+          name: fits
+          schema: { type: string }
+        - in: query
+          name: fabrics
+          schema: { type: string }
+        - in: query
+          name: inStockOnly
+          schema: { type: boolean }
+        - in: query
+          name: sort
+          schema:
+            type: string
+            enum: [featured, newest, price_asc, price_desc, discount_desc, rating]
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 12 }
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        "200":
+          description: Paginated list of products
+
+  /products/facets:
+    get:
+      summary: Get available filter facets for a category
+      parameters:
+        - in: query
+          name: category
+          schema: { type: string }
+      responses:
+        "200":
+          description: Filter facets (sizes, colors, fits, fabrics, minPrice, maxPrice)
+
+  /products/{slug}:
+    get:
+      summary: Get product details by slug
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Product object
+        "404":
+          description: Product not found
+
+  /products/{id}/related:
+    get:
+      summary: Get related products
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 4 }
+      responses:
+        "200":
+          description: List of related products
+
+  /categories:
+    get:
+      summary: List all storefront categories
+      responses:
+        "200":
+          description: Array of categories
+
+  /categories/{slug}:
+    get:
+      summary: Get category metadata by slug
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Category object
+
+  /banners:
+    get:
+      summary: List hero and promotional banners
+      parameters:
+        - in: query
+          name: variant
+          schema: { type: string, enum: [hero, promo] }
+      responses:
+        "200":
+          description: Array of banners
+
+  /search:
+    get:
+      summary: Search products and categories
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, default: 12 }
+      responses:
+        "200":
+          description: Matching categories and paginated products
+
+  /cart/validate:
+    post:
+      summary: Re-validate cart item stock and pricing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items: { type: object }
+      responses:
+        "200":
+          description: Stock and price validation per cart item
+
+  /coupons/validate:
+    post:
+      summary: Validate a coupon code against subtotal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, subtotal]
+              properties:
+                code: { type: string }
+                subtotal: { type: integer }
+      responses:
+        "200":
+          description: Coupon validation result and discount amount
+
+  /delivery/pincode/{pincode}:
+    get:
+      summary: Check delivery ETA and COD availability for a 6-digit Indian pincode
+      parameters:
+        - in: path
+          name: pincode
+          required: true
+          schema: { type: string, pattern: "^\\d{6}$" }
+      responses:
+        "200":
+          description: Serviceability, COD flag, and estimated delivery days
+
+  /auth/otp/send:
+    post:
+      summary: Send 6-digit OTP to Indian mobile number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone]
+              properties:
+                phone: { type: string, pattern: "^[6-9]\\d{9}$" }
+      responses:
+        "200":
+          description: OTP dispatched
+
+  /auth/otp/verify:
+    post:
+      summary: Verify OTP and return user + access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone, otp]
+              properties:
+                phone: { type: string }
+                otp: { type: string }
+      responses:
+        "200":
+          description: Authenticated user session
+
+  /auth/logout:
+    post:
+      summary: Invalidate current session
+      responses:
+        "204":
+          description: Logged out
+
+  /auth/me:
+    get:
+      summary: Get authenticated user profile
+      responses:
+        "200":
+          description: User object
+    patch:
+      summary: Update user profile fields
+      responses:
+        "200":
+          description: Updated user object
+
+  /addresses:
+    get:
+      summary: List saved user addresses
+      responses:
+        "200":
+          description: Array of Address objects
+    post:
+      summary: Create a new delivery address
+      responses:
+        "201":
+          description: Created Address object
+
+  /addresses/{id}:
+    patch:
+      summary: Update an existing address
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Updated Address object
+    delete:
+      summary: Delete an address
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Deleted
+
+  /orders:
+    get:
+      summary: List orders for authenticated user
+      responses:
+        "200":
+          description: Array of Order objects
+    post:
+      summary: Create a new order
+      responses:
+        "201":
+          description: Created Order object
+
+  /orders/{id}:
+    get:
+      summary: Get order details and tracking timeline
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Order object
+
+  /orders/{id}/cancel:
+    post:
+      summary: Cancel an order prior to delivery
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Updated Order object
+
+  /orders/{id}/return:
+    post:
+      summary: Request a return or exchange for a delivered order
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Return request confirmation
+
+  /payments/intent:
+    post:
+      summary: Create a payment gateway intent (Razorpay / Cashfree)
+      responses:
+        "201":
+          description: Payment intent payload
+
+  /payments/verify:
+    post:
+      summary: Verify payment gateway signature/status
+      responses:
+        "200":
+          description: Verification result
+
+  /stores:
+    get:
+      summary: List Cimarro physical stores and studios
+      parameters:
+        - in: query
+          name: city
+          schema: { type: string }
+      responses:
+        "200":
+          description: Array of StoreLocation objects

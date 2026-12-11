@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cat-01",
+    "slug": "shirts",
+    "name": "Shirts",
+    "description": "Crisp linen, oxford, and poplin shirts tailored for humid and cool weather alike.",
+    "image": "https://picsum.photos/seed/cimarro-cat-shirts/800/1000",
+    "productCount": 6
+  },
+  {
+    "id": "cat-02",
+    "slug": "t-shirts",
+    "name": "T-Shirts",
+    "description": "Heavyweight combed cotton tees with clean necklines and relaxed drape.",
+    "image": "https://picsum.photos/seed/cimarro-cat-tees/800/1000",
+    "productCount": 6
+  },
+  {
+    "id": "cat-03",
+    "slug": "polos",
+    "name": "Polos",
+    "description": "Breathable pique and knit polos built for smart-casual versatility.",
+    "image": "https://picsum.photos/seed/cimarro-cat-polos/800/1000",
+    "productCount": 5
+  },
+  {
+    "id": "cat-04",
+    "slug": "trousers",
+    "name": "Trousers",
+    "description": "Pleated, tailored, and relaxed-fit trousers in stretch twill and wool blends.",
+    "image": "https://picsum.photos/seed/cimarro-cat-trousers/800/1000",
+    "productCount": 6
+  },
+  {
+    "id": "cat-05",
+    "slug": "denim",
+    "name": "Denim",
+    "description": "Selvedge-inspired and washed everyday denim with structured comfort.",
+    "image": "https://picsum.photos/seed/cimarro-cat-denim/800/1000",
+    "productCount": 5
+  },
+  {
+    "id": "cat-06",
+    "slug": "chinos",
+    "name": "Chinos",
+    "description": "Garment-dyed cotton chinos engineered for sharp daily movement.",
+    "image": "https://picsum.photos/seed/cimarro-cat-chinos/800/1000",
+    "productCount": 5
+  },
+  {
+    "id": "cat-07",
+    "slug": "outerwear",
+    "name": "Outerwear",
+    "description": "Minimal overshirts, chore jackets, and lightweight bombers.",
+    "image": "https://picsum.photos/seed/cimarro-cat-outerwear/800/1000",
+    "productCount": 5
+  },
+  {
+    "id": "cat-08",
+    "slug": "knitwear",
+    "name": "Knitwear",
+    "description": "Fine-gauge merino and cotton-blend crewnecks and cardigans.",
+    "image": "https://picsum.photos/seed/cimarro-cat-knitwear/800/1000",
+    "productCount": 5
+  },
+  {
+    "id": "cat-09",
+    "slug": "linen-edit",
+    "name": "Linen Edit",
+    "description": "100% European flax linen essentials designed for Indian summers.",
+    "image": "https://picsum.photos/seed/cimarro-cat-linen/800/1000",
+    "productCount": 5
+  },
+  {
+    "id": "cat-10",
+    "slug": "co-ords",
+    "name": "Co-Ords",
+    "description": "Matched resort and utility sets with effortless tonal coordination.",
+    "image": "https://picsum.photos/seed/cimarro-cat-coords/800/1000",
+    "productCount": 4
+  },
+  {
+    "id": "cat-11",
+    "slug": "shorts",
+    "name": "Shorts",
+    "description": "Tailored chino and linen drawstring shorts for warm-weather ease.",
+    "image": "https://picsum.photos/seed/cimarro-cat-shorts/800/1000",
+    "productCount": 4
+  },
+  {
+    "id": "cat-12",
+    "slug": "accessories",
+    "name": "Accessories",
+    "description": "Full-grain leather belts, woven caps, and minimalist everyday carry.",
+    "image": "https://picsum.photos/seed/cimarro-cat-acc/800/1000",
+    "productCount": 4
+  }
+]
