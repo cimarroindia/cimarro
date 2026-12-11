@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
-import categoriesData from "@/data/categories.json";
-import productsData from "@/data/products.json";
-import type { Category, Product } from "@/types";
+import { getCategories } from "@/lib/api/categories";
+import { getProducts } from "@/lib/api/products";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://cimarro.in";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const categories = categoriesData as Category[];
-  const products = productsData as Product[];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [categories, productResult] = await Promise.all([
+    getCategories(),
+    getProducts({ limit: 500 }),
+  ]);
 
   const staticRoutes = [
     "",
@@ -32,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const productRoutes = products.map((prod) => ({
+  const productRoutes = productResult.items.map((prod) => ({
     url: `${BASE_URL}/product/${prod.slug}`,
     lastModified: new Date(),
   }));

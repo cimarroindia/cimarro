@@ -6,15 +6,16 @@ export const adminConfig = {
     { id: "catalog", label: "Catalog Uploads" },
     { id: "inventory", label: "Inventory" },
     { id: "categories", label: "Categories" },
+    { id: "reels", label: "Shop the Look Reels" },
     { id: "reviews", label: "Reviews" },
   ] as const,
   seed: {
-    heading: "Sync Local Catalog to Supabase",
+    heading: "Supabase Live Catalog Status",
     description:
-      "Upserts all categories, products, banners, stores, and coupons from /data/*.json into your Supabase tables.",
-    buttonLabel: "Seed All Data to Supabase",
-    seedingLabel: "Seeding Supabase...",
-    successToast: "Seeded Supabase catalog successfully",
+      "Verify live row counts across categories, products, banners, and stores in your Supabase database.",
+    buttonLabel: "Verify Supabase Catalog",
+    seedingLabel: "Checking Supabase...",
+    successToast: "Supabase catalog verified",
   },
   menswearPresets: {
     hsnCodes: [

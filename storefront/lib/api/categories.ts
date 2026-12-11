@@ -1,21 +1,43 @@
-import categoriesData from "@/data/categories.json";
+import {
+  getSupabasePublicClient,
+  mapCategoryRow,
+  type CategoryRow,
+} from "@/lib/supabase/public";
 import type { Category } from "@/types";
-import { simulateLatency } from "./delay";
-
-const categories = categoriesData as Category[];
 
 /**
- * Fetches all storefront product categories.
+ * Fetches all storefront product categories from Supabase.
  */
 export async function getCategories(): Promise<Category[]> {
-  await simulateLatency();
-  return categories;
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("categories")
+    .select("id, slug, name, description, image, product_count")
+    .order("name", { ascending: true });
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (data as CategoryRow[]).map(mapCategoryRow);
 }
 
 /**
- * Fetches a single category by slug.
+ * Fetches a single category by slug from Supabase.
  */
-export async function getCategoryBySlug(slug: string): Promise<Category | null> {
-  await simulateLatency();
-  return categories.find((c) => c.slug === slug) ?? null;
+export async function getCategoryBySlug(
+  slug: string
+): Promise<Category | null> {
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("categories")
+    .select("id, slug, name, description, image, product_count")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return mapCategoryRow(data as CategoryRow);
 }

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/shared/ToastProvider";
+import { FooterWordmark } from "./FooterWordmark";
 
 const emailSchema = z.string().trim().email();
 
@@ -192,6 +193,8 @@ export function Footer() {
           </p>
         </div>
       </div>
+
+      <FooterWordmark />
     </footer>
   );
 }

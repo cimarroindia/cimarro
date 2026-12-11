@@ -3,7 +3,7 @@ import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 const BUCKET = "cimarro-media";
-const ALLOWED_FOLDERS = new Set(["products", "categories", "reviews"]);
+const ALLOWED_FOLDERS = new Set(["products", "categories", "reviews", "reels"]);
 
 export async function POST(request: Request) {
   if (!(await isAdminAuthenticated())) {
@@ -17,24 +17,22 @@ export async function POST(request: Request) {
 
     if (!(file instanceof File)) {
       return NextResponse.json(
-        { error: "Missing image file in form data." },
+        { error: "Missing media file in form data." },
         { status: 400 }
       );
     }
 
     const supabase = createSupabaseAdminClient();
-
-    // Ensure bucket exists if migration wasn't run yet
     await supabase.storage.createBucket(BUCKET, { public: true }).catch(() => {});
 
-    const ext = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "jpg";
+    const ext = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "bin";
     const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const buffer = Buffer.from(await file.arrayBuffer());
 
     const { error } = await supabase.storage
       .from(BUCKET)
       .upload(filePath, buffer, {
-        contentType: file.type || "image/jpeg",
+        contentType: file.type || "application/octet-stream",
         upsert: false,
       });
 

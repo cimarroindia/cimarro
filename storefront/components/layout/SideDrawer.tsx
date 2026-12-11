@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, User, X } from "lucide-react";
+import { ChevronDown, User, X } from "lucide-react";
 import { sideDrawerCategories, sideDrawerHelpLinks } from "@/config/nav";
 import { shellConfig } from "@/config/shell";
 import { siteConfig } from "@/config/site";
@@ -20,6 +20,7 @@ export function SideDrawer() {
   const isOpen = useUiStore((s) => s.isMobileMenuOpen);
   const setOpen = useUiStore((s) => s.setMobileMenuOpen);
   const user = useAuthStore((s) => s.user);
+  const [expandedLabel, setExpandedLabel] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     setOpen(false);
@@ -48,7 +49,7 @@ export function SideDrawer() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex">
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0 }}
@@ -116,17 +117,69 @@ export function SideDrawer() {
                 {shellConfig.drawer.categoriesHeading}
               </p>
               <ul className="divide-y divide-gray-200 border-y border-gray-200">
-                {sideDrawerCategories.map((cat) => (
-                  <li key={cat.href}>
-                    <Link
-                      href={cat.href}
-                      className="flex min-h-12 items-center justify-between text-sm font-medium text-black hover:text-accent"
-                    >
-                      <span>{cat.label}</span>
-                      <ChevronRight className="h-4 w-4 text-gray-500" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
+                {sideDrawerCategories.map((cat) => {
+                  const hasChildren = Boolean(cat.children && cat.children.length > 0);
+                  const isExpanded = expandedLabel === cat.label;
+
+                  if (!hasChildren) {
+                    return (
+                      <li key={cat.href}>
+                        <Link
+                          href={cat.href}
+                          className="flex min-h-12 items-center text-sm font-medium text-black hover:text-accent"
+                        >
+                          <span>{cat.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  }
+
+                  return (
+                    <li key={cat.href}>
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedLabel((prev) =>
+                            prev === cat.label ? null : cat.label
+                          )
+                        }
+                        className="flex min-h-12 w-full items-center justify-between text-sm font-medium text-black hover:text-accent cursor-pointer"
+                      >
+                        <span>{cat.label}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.ul
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2, ease: "easeOut" }}
+                            className="overflow-hidden border-t border-gray-100 bg-gray-50/70 pl-3"
+                          >
+                            {cat.children?.map((sub) => (
+                              <li key={sub.href}>
+                                <Link
+                                  href={sub.href}
+                                  className="flex min-h-10 items-center text-xs font-medium text-gray-700 hover:text-black"
+                                >
+                                  {sub.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </li>
+                  );
+                })}
               </ul>
 
               {/* Help Links */}

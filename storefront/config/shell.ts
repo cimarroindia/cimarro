@@ -32,6 +32,24 @@ export const shellConfig = {
       { id: "youtube", label: "YouTube", href: "https://youtube.com" },
     ],
     copyright: "© 2026 Cimarro Retail Pvt. Ltd. All rights reserved.",
+    wordmarkSlides: [
+      {
+        caption: "BANDRA FLAGSHIP, MUMBAI",
+        image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/hero.jpg",
+      },
+      {
+        caption: "INDIRANAGAR STUDIO, BENGALURU",
+        image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
+      },
+      {
+        caption: "KHAN MARKET ATELIER, NEW DELHI",
+        image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/bootcut.jpg",
+      },
+      {
+        caption: "EUROPEAN FLAX & GIZA COTTON",
+        image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/outerwear.jpg",
+      },
+    ],
   },
   routeStubs: {
     menu: { eyebrow: "BROWSE", title: "All Categories", description: "Category directory coming in the next phase." },

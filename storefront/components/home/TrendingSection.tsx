@@ -47,7 +47,7 @@ export function TrendingSection({
     try {
       const result = await getProducts({
         category: tabConfig?.category,
-        limit: 8,
+        limit: 10,
       });
       setProducts(result.items);
     } catch {
@@ -98,8 +98,8 @@ export function TrendingSection({
         {/* Product Grid Area with fixed min-height to avoid layout jump */}
         <div className="min-h-[420px]">
           {isLoading ? (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-              {Array.from({ length: 4 }).map((_, idx) => (
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-3">
+              {Array.from({ length: 5 }).map((_, idx) => (
                 <SkeletonCard key={idx} />
               ))}
             </div>
@@ -118,7 +118,7 @@ export function TrendingSection({
               description={homeConfig.trendingSection.emptyDescription}
             />
           ) : (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5 transition-opacity duration-200">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-3 transition-opacity duration-200">
               {products.map((product) => (
                 <ProductCard
                   key={product.id}

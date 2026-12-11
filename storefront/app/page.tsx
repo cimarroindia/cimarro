@@ -1,4 +1,6 @@
 import { getCategories } from "@/lib/api/categories";
+
+export const dynamic = "force-dynamic";
 import { getHomeConfig } from "@/lib/api/home";
 import { getProducts } from "@/lib/api/products";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
@@ -7,15 +9,17 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { NewArrivalsCarousel } from "@/components/home/NewArrivalsCarousel";
 import { PromoStrip } from "@/components/home/PromoStrip";
 import { PromoTilePair } from "@/components/home/PromoTilePair";
+import { ShopTheLookReels } from "@/components/home/ShopTheLookReels";
 import { TrendingSection } from "@/components/home/TrendingSection";
 import { TrustRow } from "@/components/home/TrustRow";
+import { VideoReviewsSection } from "@/components/home/VideoReviewsSection";
 
 export default async function HomePage() {
   const [homeData, categories, trendingResult, newArrivalsResult] =
     await Promise.all([
       getHomeConfig(),
       getCategories(),
-      getProducts({ limit: 8 }),
+      getProducts({ limit: 10 }),
       getProducts({ category: "new-arrivals", limit: 8 }),
     ]);
 
@@ -30,8 +34,10 @@ export default async function HomePage() {
         initialProducts={trendingResult.items}
         tabs={homeData.trendingTabs}
       />
+      <ShopTheLookReels />
       <NewArrivalsCarousel products={newArrivalsResult.items} />
       <TrustRow />
+      <VideoReviewsSection />
     </main>
   );
 }

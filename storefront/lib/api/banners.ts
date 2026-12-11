@@ -1,35 +1,74 @@
-import bannersData from "@/data/banners.json";
-import storesData from "@/data/stores.json";
+import {
+  getSupabasePublicClient,
+  mapBannerRow,
+  mapStoreRow,
+  type BannerRow,
+  type StoreRow,
+} from "@/lib/supabase/public";
 import type { Banner, StoreLocation } from "@/types";
-import { simulateLatency } from "./delay";
-
-const banners = bannersData as Banner[];
-const stores = storesData as StoreLocation[];
 
 /**
- * Fetches hero carousel banners.
+ * Fetches hero carousel banners from Supabase.
  */
 export async function getHeroBanners(): Promise<Banner[]> {
-  await simulateLatency();
-  return banners.filter((b) => b.variant === "hero");
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("banners")
+    .select(
+      "id, variant, eyebrow, title, subtitle, cta_label, cta_href, image, mobile_image, accent_color"
+    )
+    .eq("variant", "hero")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (data as BannerRow[]).map(mapBannerRow);
 }
 
 /**
- * Fetches promotional banners.
+ * Fetches promotional banners from Supabase.
  */
 export async function getPromoBanners(): Promise<Banner[]> {
-  await simulateLatency();
-  return banners.filter((b) => b.variant === "promo");
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("banners")
+    .select(
+      "id, variant, eyebrow, title, subtitle, cta_label, cta_href, image, mobile_image, accent_color"
+    )
+    .eq("variant", "promo")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (data as BannerRow[]).map(mapBannerRow);
 }
 
 /**
- * Fetches retail store locations, optionally filtered by city.
+ * Fetches retail store locations from Supabase, optionally filtered by city.
  */
 export async function getStores(city?: string): Promise<StoreLocation[]> {
-  await simulateLatency();
-  if (!city) {
-    return stores;
+  const supabase = getSupabasePublicClient();
+  let query = supabase
+    .from("stores")
+    .select(
+      "id, name, city, state, address, pincode, phone, hours, is_flagship, lat, lng"
+    )
+    .order("is_flagship", { ascending: false });
+
+  if (city && city.trim().length > 0) {
+    query = query.ilike("city", city.trim());
   }
-  const normalized = city.trim().toLowerCase();
-  return stores.filter((s) => s.city.toLowerCase() === normalized);
+
+  const { data, error } = await query;
+  if (error || !data) {
+    return [];
+  }
+
+  return (data as StoreRow[]).map(mapStoreRow);
 }

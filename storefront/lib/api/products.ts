@@ -1,4 +1,8 @@
-import productsData from "@/data/products.json";
+import {
+  getSupabasePublicClient,
+  mapProductRow,
+  type ProductRow,
+} from "@/lib/supabase/public";
 import type {
   PaginatedProductsResult,
   Product,
@@ -7,9 +11,22 @@ import type {
   ProductQueryParams,
   SizeCode,
 } from "@/types";
-import { simulateLatency } from "./delay";
 
-const products = productsData as Product[];
+async function fetchAllProducts(): Promise<Product[]> {
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(
+      "id, slug, name, description, price, mrp, discount_percent, images, category, sub_category, sizes, colors, fabric, fit, rating, tags, is_new, is_bestseller"
+    )
+    .order("created_at", { ascending: false });
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (data as ProductRow[]).map(mapProductRow);
+}
 
 function applyProductFilters(
   source: readonly Product[],
@@ -118,13 +135,12 @@ function applyProductFilters(
 }
 
 /**
- * Fetches products with optional filtering, sorting, search, and pagination.
+ * Fetches products from Supabase with filtering, sorting, search, and pagination.
  */
 export async function getProducts(
   params: ProductQueryParams = {}
 ): Promise<PaginatedProductsResult> {
-  await simulateLatency();
-
+  const products = await fetchAllProducts();
   const filtered = applyProductFilters(products, params);
   const safeLimit = Math.max(1, params.limit ?? 12);
   const safePage = Math.max(1, params.page ?? 1);
@@ -143,12 +159,12 @@ export async function getProducts(
 }
 
 /**
- * Returns available filter facets for a collection.
+ * Returns available filter facets for a collection from Supabase.
  */
 export async function getProductFilterFacets(
   category?: string
 ): Promise<ProductFilterFacets> {
-  await simulateLatency(100, 200);
+  const products = await fetchAllProducts();
   const base = applyProductFilters(products, { category });
   const source = base.length > 0 ? base : products;
 
@@ -183,34 +199,70 @@ export async function getProductFilterFacets(
 }
 
 /**
- * Fetches a single product by its URL slug.
+ * Fetches a single product by its URL slug from Supabase.
  */
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  await simulateLatency();
-  return products.find((p) => p.slug === slug) ?? null;
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(
+      "id, slug, name, description, price, mrp, discount_percent, images, category, sub_category, sizes, colors, fabric, fit, rating, tags, is_new, is_bestseller"
+    )
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return mapProductRow(data as ProductRow);
 }
 
 /**
- * Fetches a single product by its ID.
+ * Fetches a single product by its ID from Supabase.
  */
 export async function getProductById(id: string): Promise<Product | null> {
-  await simulateLatency();
-  return products.find((p) => p.id === id) ?? null;
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(
+      "id, slug, name, description, price, mrp, discount_percent, images, category, sub_category, sizes, colors, fabric, fit, rating, tags, is_new, is_bestseller"
+    )
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return mapProductRow(data as ProductRow);
 }
 
 /**
- * Fetches related products in the same category, excluding the current product.
+ * Fetches related products in the same category from Supabase.
  */
 export async function getRelatedProducts(
   productId: string,
   limit = 4
 ): Promise<Product[]> {
-  await simulateLatency();
-  const current = products.find((p) => p.id === productId);
+  const current = await getProductById(productId);
   if (!current) {
     return [];
   }
-  return products
-    .filter((p) => p.category === current.category && p.id !== productId)
-    .slice(0, limit);
+
+  const supabase = getSupabasePublicClient();
+  const { data, error } = await supabase
+    .from("products")
+    .select(
+      "id, slug, name, description, price, mrp, discount_percent, images, category, sub_category, sizes, colors, fabric, fit, rating, tags, is_new, is_bestseller"
+    )
+    .eq("category", current.category)
+    .neq("id", productId)
+    .limit(limit);
+
+  if (error || !data) {
+    return [];
+  }
+
+  return (data as ProductRow[]).map(mapProductRow);
 }

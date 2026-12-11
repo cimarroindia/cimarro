@@ -10,12 +10,14 @@ const CreateReviewSchema = z.object({
   title: z.string().trim().min(2),
   comment: z.string().trim().min(4),
   photoUrl: z.string().url().optional(),
+  videoUrl: z.string().url().optional(),
 });
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const productId = searchParams.get("productId");
+    const videoOnly = searchParams.get("videoOnly") === "1";
 
     const supabase = createSupabaseAdminClient();
     let query = supabase
@@ -25,6 +27,9 @@ export async function GET(request: Request) {
 
     if (productId) {
       query = query.eq("product_id", productId);
+    }
+    if (videoOnly) {
+      query = query.not("video_url", "is", null);
     }
 
     const { data, error } = await query.limit(50);
@@ -41,6 +46,7 @@ export async function GET(request: Request) {
       title: row.title as string,
       comment: row.comment as string,
       photoUrl: (row.photo_url as string | null) ?? null,
+      videoUrl: (row.video_url as string | null) ?? null,
       helpfulCount: Number(row.helpful_count ?? 0),
       isVerified: Boolean(row.is_verified),
       createdAt: new Date(row.created_at as string).toLocaleDateString("en-IN", {
@@ -79,6 +85,7 @@ export async function POST(request: Request) {
         title: r.title,
         comment: r.comment,
         photo_url: r.photoUrl ?? null,
+        video_url: r.videoUrl ?? null,
       })
       .select("*")
       .single();
@@ -101,6 +108,7 @@ export async function POST(request: Request) {
           title: data.title as string,
           comment: data.comment as string,
           photoUrl: (data.photo_url as string | null) ?? null,
+          videoUrl: (data.video_url as string | null) ?? null,
           helpfulCount: Number(data.helpful_count ?? 0),
           isVerified: Boolean(data.is_verified),
           createdAt: new Date(data.created_at as string).toLocaleDateString(

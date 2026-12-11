@@ -80,7 +80,7 @@ export const pdpConfig = {
         comment:
           "Wore this through a full day in Bandra humidity and it stayed crisp. The collar structure is spot on.",
         helpfulCount: 14,
-        photo: "https://picsum.photos/seed/cimarro-rev-1/300/360",
+        photo: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
       },
       {
         id: "rev-2",

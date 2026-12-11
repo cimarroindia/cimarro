@@ -1,6 +1,7 @@
 export interface NavLink {
   label: string;
   href: string;
+  children?: NavLink[];
 }
 
 export interface MegaMenuCategory extends NavLink {
@@ -60,7 +61,7 @@ export const headerNavLinks: MegaMenuCategory[] = [
     ],
   },
   {
-    label: "Stores",
+    label: "Reels",
     href: "/stores",
     featured: [],
   },
@@ -71,20 +72,34 @@ export const mobileBottomNavTabs: readonly BottomNavTabConfig[] = [
   { id: "menu", label: "Menu", href: "/menu" },
   { id: "new", label: "New", href: "/new" },
   { id: "bag", label: "Bag", href: "/bag" },
-  { id: "stores", label: "Stores", href: "/stores" },
+  { id: "stores", label: "Reels", href: "/stores" },
 ];
 
 export const sideDrawerCategories: NavLink[] = [
   { label: "New Arrivals", href: "/new" },
-  { label: "Shirts", href: "/collections/shirts" },
+  {
+    label: "Shirts",
+    href: "/collections/shirts",
+    children: [
+      { label: "All Shirts", href: "/collections/shirts" },
+      { label: "Linen Shirts", href: "/collections/linen-edit" },
+    ],
+  },
   { label: "T-Shirts", href: "/collections/t-shirts" },
-  { label: "Polos", href: "/collections/polos" },
+  { label: "Polo T-Shirts", href: "/collections/polos" },
+  { label: "Hoodies", href: "/collections/hoodies" },
+  { label: "Bootcut Jeans", href: "/collections/bootcut-jeans" },
   { label: "Trousers", href: "/collections/trousers" },
-  { label: "Denim", href: "/collections/denim" },
-  { label: "Chinos", href: "/collections/chinos" },
-  { label: "Outerwear", href: "/collections/outerwear" },
+  { label: "Gym Clothes", href: "/collections/gym-activewear" },
+  {
+    label: "Outerwear",
+    href: "/collections/outerwear",
+    children: [
+      { label: "All Outerwear", href: "/collections/outerwear" },
+      { label: "Hoodies", href: "/collections/hoodies" },
+    ],
+  },
   { label: "Linen Edit", href: "/collections/linen-edit" },
-  { label: "Accessories", href: "/collections/accessories" },
 ];
 
 export const sideDrawerHelpLinks: NavLink[] = [

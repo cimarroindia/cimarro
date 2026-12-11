@@ -9,6 +9,7 @@ import {
   Check,
   Database,
   ExternalLink,
+  Film,
   FolderPlus,
   LayoutGrid,
   LogOut,
@@ -22,6 +23,7 @@ import {
 } from "lucide-react";
 import { adminConfig } from "@/config/admin";
 import type { ReviewItem } from "@/lib/api/reviews";
+import type { ReelItem } from "@/components/home/ShopTheLookReels";
 import { formatINR } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Category, Product, SizeCode } from "@/types";
@@ -51,6 +53,7 @@ const navIcons: Record<string, React.ElementType> = {
   catalog: UploadCloud,
   inventory: Package,
   categories: LayoutGrid,
+  reels: Film,
   reviews: MessageSquare,
 };
 
@@ -64,7 +67,7 @@ function toSlug(val: string): string {
 
 async function uploadImageFile(
   file: File,
-  folder: "products" | "categories" | "reviews"
+  folder: "products" | "categories" | "reviews" | "reels"
 ): Promise<string> {
   const formData = new FormData();
   formData.append("file", file);
@@ -95,11 +98,14 @@ export function CatalogStudioClient() {
   const [categories, setCategories] = React.useState<Category[]>([]);
   const [products, setProducts] = React.useState<Product[]>([]);
   const [reviews, setReviews] = React.useState<ReviewItem[]>([]);
+  const [reels, setReels] = React.useState<ReelItem[]>([]);
   const [dataSource, setDataSource] = React.useState<string>("loading");
 
   const [isSeeding, setIsSeeding] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
+  const [showRetailStores, setShowRetailStores] = React.useState(false);
+  const [isTogglingStores, setIsTogglingStores] = React.useState(false);
 
   // Category search & form state
   const [catQuery, setCatQuery] = React.useState("");
@@ -146,13 +152,22 @@ export function CatalogStudioClient() {
   const [revTitle, setRevTitle] = React.useState("");
   const [revComment, setRevComment] = React.useState("");
   const [revPhoto, setRevPhoto] = React.useState("");
+  const [revVideo, setRevVideo] = React.useState("");
+
+  // Reel form state
+  const [reelTitle, setReelTitle] = React.useState("");
+  const [reelPriceLabel, setReelPriceLabel] = React.useState("");
+  const [reelVideoUrl, setReelVideoUrl] = React.useState("");
+  const [reelInstagramUrl, setReelInstagramUrl] = React.useState("");
 
   const loadAll = React.useCallback(async () => {
     try {
-      const [catRes, prodRes, revRes] = await Promise.all([
+      const [catRes, prodRes, revRes, reelRes, settingsRes] = await Promise.all([
         fetch("/api/admin/categories"),
         fetch("/api/admin/products"),
         fetch("/api/reviews"),
+        fetch("/api/admin/reels"),
+        fetch("/api/admin/settings"),
       ]);
       const catJson = (await catRes.json()) as {
         items: Category[];
@@ -163,11 +178,17 @@ export function CatalogStudioClient() {
         source?: string;
       };
       const revJson = (await revRes.json()) as { items: ReviewItem[] };
+      const reelJson = (await reelRes.json()) as { items: ReelItem[] };
+      const settingsJson = (await settingsRes.json()) as {
+        showRetailStores?: boolean;
+      };
 
       setCategories(catJson.items ?? []);
       setProducts(prodJson.items ?? []);
       setReviews(revJson.items ?? []);
-      setDataSource(prodJson.source ?? "mock");
+      setReels(reelJson.items ?? []);
+      setShowRetailStores(Boolean(settingsJson.showRetailStores));
+      setDataSource(prodJson.source ?? "supabase");
       if (prodJson.items?.[0]?.id) {
         setRevProductId(prodJson.items[0].id);
       }
@@ -175,6 +196,32 @@ export function CatalogStudioClient() {
       setDataSource("error");
     }
   }, []);
+
+  const handleToggleRetailStores = async () => {
+    const next = !showRetailStores;
+    setIsTogglingStores(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ showRetailStores: next }),
+      });
+      if (!res.ok) {
+        throw new Error("Failed to update setting");
+      }
+      setShowRetailStores(next);
+      showToast(
+        next
+          ? "Retail Stores button enabled on Reels page"
+          : "Retail Stores button hidden",
+        "success"
+      );
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Update failed", "error");
+    } finally {
+      setIsTogglingStores(false);
+    }
+  };
 
   React.useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -212,7 +259,7 @@ export function CatalogStudioClient() {
 
   const handleFileUpload = async (
     files: FileList | null,
-    folder: "products" | "categories" | "reviews",
+    folder: "products" | "categories" | "reviews" | "reels",
     onUrls: (urls: string[]) => void
   ) => {
     if (!files || files.length === 0) {
@@ -242,7 +289,7 @@ export function CatalogStudioClient() {
       description: catDesc.trim(),
       image:
         catImage.trim() ||
-        `https://picsum.photos/seed/cimarro-cat-${slug}/800/1000`,
+        "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
       productCount: 0,
     };
 
@@ -293,7 +340,9 @@ export function CatalogStudioClient() {
     setCatDesc(
       "Sweat-wicking dry-fit tees, compression layers, and training shorts for men."
     );
-    setCatImage("https://picsum.photos/seed/cimarro-cat-gym/800/1000");
+    setCatImage(
+      "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/gym.jpg"
+    );
   };
 
   const handleCreateProduct = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -320,7 +369,9 @@ export function CatalogStudioClient() {
       images:
         prodImages.length > 0
           ? prodImages
-          : [`https://picsum.photos/seed/${slug}-1/600/800`],
+          : [
+              "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
+            ],
       category: catSlug,
       subCategory: prodSubCategory.trim() || "Men's Apparel",
       sizes: sizeList.map((size) => ({ size, stock: stockNum })),
@@ -387,6 +438,7 @@ export function CatalogStudioClient() {
           title: revTitle.trim(),
           comment: revComment.trim(),
           photoUrl: revPhoto.trim() || undefined,
+          videoUrl: revVideo.trim() || undefined,
         }),
       });
       const data = (await res.json()) as { error?: string };
@@ -398,9 +450,60 @@ export function CatalogStudioClient() {
       setRevTitle("");
       setRevComment("");
       setRevPhoto("");
+      setRevVideo("");
       await loadAll();
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Publish failed", "error");
+    }
+  };
+
+  const handleCreateReel = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!reelVideoUrl.trim()) {
+      showToast("Please upload a video file or paste a video URL.", "error");
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/admin/reels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: reelTitle.trim(),
+          priceLabel: reelPriceLabel.trim() || undefined,
+          videoUrl: reelVideoUrl.trim(),
+          instagramUrl: reelInstagramUrl.trim() || undefined,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        throw new Error(data.error ?? "Failed to publish reel");
+      }
+      showToast("Reel published to homepage", "success");
+      setReelTitle("");
+      setReelPriceLabel("");
+      setReelVideoUrl("");
+      setReelInstagramUrl("");
+      await loadAll();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Publish failed", "error");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDeleteReel = async (id: string) => {
+    try {
+      const res = await fetch(`/api/admin/reels?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        throw new Error("Delete failed");
+      }
+      showToast("Reel deleted", "default");
+      await loadAll();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Delete failed", "error");
     }
   };
 
@@ -546,6 +649,32 @@ export function CatalogStudioClient() {
               >
                 {adminConfig.seed.buttonLabel}
               </Button>
+
+              <div className="mt-2 flex flex-col gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-black">
+                    Retail Stores Button (Reels Page)
+                  </h3>
+                  <p className="text-xs text-gray-600">
+                    Show or hide the Retail Stores button at the top of the Reels page.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={showRetailStores}
+                  disabled={isTogglingStores}
+                  onClick={() => void handleToggleRetailStores()}
+                  className={cn(
+                    "inline-flex min-h-10 items-center gap-2 rounded-[2px] border px-4 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50",
+                    showRetailStores
+                      ? "border-accent bg-peach text-accent"
+                      : "border-gray-300 bg-gray-100 text-gray-700"
+                  )}
+                >
+                  <span>{showRetailStores ? "ON — Visible" : "OFF — Hidden"}</span>
+                </button>
+              </div>
             </div>
           )}
 
@@ -1188,7 +1317,130 @@ export function CatalogStudioClient() {
             </div>
           )}
 
-          {/* 5. REVIEWS */}
+          {/* 5. SHOP THE LOOK REELS (ADMIN ONLY) */}
+          {activeNav === "reels" && (
+            <div className="grid gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={handleCreateReel}
+                className="flex flex-col gap-4 rounded-[2px] border border-gray-200 bg-white p-5 lg:col-span-5"
+              >
+                <h2 className="text-sm font-bold uppercase tracking-wider">
+                  Upload Shop the Look Reel
+                </h2>
+                <Input
+                  label="Reel Title / Product Name *"
+                  required
+                  value={reelTitle}
+                  onChange={(e) => setReelTitle(e.target.value)}
+                  placeholder="e.g. Raw Indigo Wide Jeans"
+                />
+                <Input
+                  label="Price Label (Optional)"
+                  value={reelPriceLabel}
+                  onChange={(e) => setReelPriceLabel(e.target.value)}
+                  placeholder="e.g. ₹1,699"
+                />
+                <Input
+                  label="Creator Instagram URL (Optional)"
+                  value={reelInstagramUrl}
+                  onChange={(e) => setReelInstagramUrl(e.target.value)}
+                  placeholder="https://instagram.com/username (leave blank for no link)"
+                />
+
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-gray-900">
+                    Reel Video (9:16 MP4 / WebM) *
+                  </label>
+                  <label className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-dashed border-gray-400 bg-gray-50 px-3 text-xs font-semibold hover:border-black">
+                    <Upload className="h-4 w-4 text-accent" />
+                    <span>
+                      {isUploading
+                        ? "Uploading video..."
+                        : reelVideoUrl
+                          ? "Video uploaded ✓"
+                          : "Upload Video File"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      className="sr-only"
+                      onChange={(e) =>
+                        void handleFileUpload(e.target.files, "reels", (urls) =>
+                          setReelVideoUrl(urls[0] ?? "")
+                        )
+                      }
+                    />
+                  </label>
+                  <Input
+                    value={reelVideoUrl}
+                    onChange={(e) => setReelVideoUrl(e.target.value)}
+                    placeholder="Or paste direct MP4 URL"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  isLoading={isSaving}
+                  disabled={isUploading}
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Publish Reel</span>
+                </Button>
+              </form>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-7">
+                {reels.length === 0 ? (
+                  <p className="col-span-full py-6 text-sm text-gray-600">
+                    No reels uploaded yet. Upload a vertical video to show it in
+                    &quot;Shop the look&quot; on the homepage.
+                  </p>
+                ) : (
+                  reels.map((reel) => (
+                    <div
+                      key={reel.id}
+                      className="flex flex-col justify-between gap-2 rounded-[2px] border border-gray-200 bg-white p-2.5"
+                    >
+                      <div>
+                        <div className="relative aspect-[9/16] w-full overflow-hidden bg-black">
+                          <video
+                            src={reel.videoUrl}
+                            muted
+                            loop
+                            playsInline
+                            preload="metadata"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <p className="mt-2 truncate text-xs font-bold text-black">
+                          {reel.title}
+                        </p>
+                        {reel.priceLabel && (
+                          <p className="text-[11px] text-gray-600">
+                            {reel.priceLabel}
+                          </p>
+                        )}
+                        <p className="truncate text-[10px] text-gray-500">
+                          {reel.instagramUrl || "No Instagram link"}
+                        </p>
+                      </div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        className="w-full text-price-red border-price-red/40 hover:border-price-red"
+                        onClick={() => void handleDeleteReel(reel.id)}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete</span>
+                      </Button>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* 6. REVIEWS */}
           {activeNav === "reviews" && (
             <div className="grid gap-6 lg:grid-cols-12">
               <form
@@ -1253,7 +1505,9 @@ export function CatalogStudioClient() {
                   <span>
                     {isUploading
                       ? "Uploading..."
-                      : "Upload Review Photo (Optional)"}
+                      : revPhoto
+                        ? "Photo attached ✓"
+                        : "Upload Review Photo (Optional)"}
                   </span>
                   <input
                     type="file"
@@ -1262,6 +1516,26 @@ export function CatalogStudioClient() {
                     onChange={(e) =>
                       void handleFileUpload(e.target.files, "reviews", (urls) =>
                         setRevPhoto(urls[0] ?? "")
+                      )
+                    }
+                  />
+                </label>
+                <label className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-dashed border-gray-400 bg-gray-50 px-3 text-xs font-semibold hover:border-black">
+                  <Upload className="h-4 w-4 text-accent" />
+                  <span>
+                    {isUploading
+                      ? "Uploading..."
+                      : revVideo
+                        ? "Video attached ✓"
+                        : "Upload Review Video (Shows on Homepage)"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    className="sr-only"
+                    onChange={(e) =>
+                      void handleFileUpload(e.target.files, "reviews", (urls) =>
+                        setRevVideo(urls[0] ?? "")
                       )
                     }
                   />

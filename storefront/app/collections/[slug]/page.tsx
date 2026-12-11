@@ -1,4 +1,6 @@
 import * as React from "react";
+
+export const dynamic = "force-dynamic";
 import { collectionConfig } from "@/config/collections";
 import { getCategoryBySlug } from "@/lib/api/categories";
 import { getProductFilterFacets, getProducts } from "@/lib/api/products";

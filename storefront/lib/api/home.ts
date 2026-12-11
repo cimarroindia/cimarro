@@ -1,9 +1,8 @@
 import { z } from "zod";
-import bannersData from "@/data/banners.json";
 import { homeConfig, type TrendingTabConfig } from "@/config/home";
-import { BannerSchema, type Banner } from "@/types";
-import { apiRequest, USE_MOCK_API } from "./client";
-import { simulateLatency } from "./delay";
+import { BannerSchema } from "@/types";
+import { getHeroBanners, getPromoBanners } from "./banners";
+import { getCategories } from "./categories";
 
 export const HomePayloadSchema = z.object({
   heroBanners: z.array(BannerSchema),
@@ -40,28 +39,36 @@ export const HomePayloadSchema = z.object({
 
 export type HomePayload = z.infer<typeof HomePayloadSchema>;
 
-const banners = bannersData as Banner[];
-
 /**
- * Fetches CMS/admin-driven home page banners, editorial blocks, and trending tabs.
+ * Fetches live home page banners and category-driven trending tabs from Supabase.
  */
 export async function getHomeConfig(): Promise<HomePayload> {
-  if (!USE_MOCK_API) {
-    return apiRequest<HomePayload>("/home", {
-      responseSchema: HomePayloadSchema,
-    });
-  }
+  const [heroBanners, promoBanners, categories] = await Promise.all([
+    getHeroBanners(),
+    getPromoBanners(),
+    getCategories(),
+  ]);
 
-  await simulateLatency(150, 300);
+  const dynamicTabs: TrendingTabConfig[] =
+    categories.length > 0
+      ? [
+          { id: "all", label: "ALL" },
+          ...categories.slice(0, 7).map((cat) => ({
+            id: cat.slug,
+            label: cat.name.toUpperCase(),
+            category: cat.slug,
+          })),
+        ]
+      : homeConfig.trendingSection.tabs.map(
+          (t): TrendingTabConfig => ({ ...t })
+        );
 
   return {
-    heroBanners: banners.filter((b) => b.variant === "hero"),
-    promoBanners: banners.filter((b) => b.variant === "promo"),
+    heroBanners,
+    promoBanners,
     promoStrip: { ...homeConfig.promoStrip },
     editorialBanner: { ...homeConfig.editorialBanner },
     promoTiles: homeConfig.promoTiles.map((t) => ({ ...t })),
-    trendingTabs: homeConfig.trendingSection.tabs.map(
-      (t): TrendingTabConfig => ({ ...t })
-    ),
+    trendingTabs: dynamicTabs,
   };
 }

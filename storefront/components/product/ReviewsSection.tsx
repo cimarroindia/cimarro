@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ThumbsUp } from "lucide-react";
+import { ThumbsUp, Video } from "lucide-react";
 import { pdpConfig } from "@/config/product";
 import {
   getProductReviews,
@@ -44,6 +44,8 @@ export function ReviewsSection({ productId, rating }: ReviewsSectionProps) {
   const [reviewRating, setReviewRating] = React.useState(5);
   const [reviewTitle, setReviewTitle] = React.useState("");
   const [reviewBody, setReviewBody] = React.useState("");
+  const [reviewVideoUrl, setReviewVideoUrl] = React.useState("");
+  const [isUploadingVideo, setIsUploadingVideo] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   React.useEffect(() => {
@@ -81,11 +83,13 @@ export function ReviewsSection({ productId, rating }: ReviewsSectionProps) {
         rating: reviewRating,
         title: reviewTitle.trim(),
         comment: reviewBody.trim(),
+        videoUrl: reviewVideoUrl || undefined,
       });
       setReviews((prev) => [created, ...prev]);
       setAuthorName("");
       setReviewTitle("");
       setReviewBody("");
+      setReviewVideoUrl("");
       setWriteOpen(false);
       showToast(pdpConfig.reviews.reviewSubmittedToast, "success");
     } catch {
@@ -162,6 +166,18 @@ export function ReviewsSection({ productId, rating }: ReviewsSectionProps) {
                     {rev.comment}
                   </p>
                 </div>
+
+                {rev.videoUrl && (
+                  <div className="relative aspect-[9/16] w-36 overflow-hidden rounded-[2px] border border-gray-200 bg-black">
+                    <video
+                      src={rev.videoUrl}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
 
                 {rev.photoUrl && (
                   <div className="relative h-24 w-20 overflow-hidden rounded-[2px] border border-gray-200 bg-gray-100">
@@ -261,11 +277,49 @@ export function ReviewsSection({ productId, rating }: ReviewsSectionProps) {
               className="w-full rounded-[2px] border border-gray-300 bg-white p-3 text-sm text-black placeholder:text-gray-600 focus:border-black"
             />
           </div>
+          <label className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-dashed border-gray-400 bg-gray-50 px-3 text-xs font-semibold hover:border-black">
+            <Video className="h-4 w-4 text-accent" />
+            <span>
+              {isUploadingVideo
+                ? "Uploading video..."
+                : reviewVideoUrl
+                  ? "Video attached ✓"
+                  : "Upload Review Video (Optional)"}
+            </span>
+            <input
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              className="sr-only"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) {
+                  return;
+                }
+                setIsUploadingVideo(true);
+                try {
+                  const fd = new FormData();
+                  fd.append("file", file);
+                  const res = await fetch("/api/reviews/upload", {
+                    method: "POST",
+                    body: fd,
+                  });
+                  const data = (await res.json()) as { publicUrl?: string };
+                  if (res.ok && data.publicUrl) {
+                    setReviewVideoUrl(data.publicUrl);
+                    showToast("Review video uploaded", "success");
+                  }
+                } finally {
+                  setIsUploadingVideo(false);
+                }
+              }}
+            />
+          </label>
           <Button
             type="submit"
             variant="primary"
             className="w-full"
             isLoading={isSubmitting}
+            disabled={isUploadingVideo}
           >
             {pdpConfig.reviews.submitReviewLabel}
           </Button>

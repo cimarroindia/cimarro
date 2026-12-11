@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import categoriesData from "@/data/categories.json";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import { CategorySchema, type Category } from "@/types";
@@ -12,10 +11,10 @@ export async function GET() {
       .select("*")
       .order("name", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return NextResponse.json({
-        items: categoriesData as Category[],
-        source: "mock",
+        items: [] as Category[],
+        source: "supabase",
       });
     }
 
@@ -31,8 +30,8 @@ export async function GET() {
     return NextResponse.json({ items, source: "supabase" });
   } catch {
     return NextResponse.json({
-      items: categoriesData as Category[],
-      source: "mock",
+      items: [] as Category[],
+      source: "supabase",
     });
   }
 }

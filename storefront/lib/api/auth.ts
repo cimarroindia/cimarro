@@ -1,13 +1,21 @@
-import userData from "@/data/user.json";
 import type { User } from "@/types";
-import { simulateLatency } from "./delay";
 
 const USER_STORAGE_KEY = "cimarro-user";
-const defaultUser = userData as User;
+
+function createDefaultUser(phone = ""): User {
+  return {
+    id: `usr-${Date.now()}`,
+    name: "Cimarro Member",
+    email: "",
+    phone,
+    addresses: [],
+    createdAt: new Date().toISOString(),
+  };
+}
 
 function readStoredUser(): User | null {
   if (typeof window === "undefined") {
-    return defaultUser;
+    return null;
   }
   try {
     const raw = window.localStorage.getItem(USER_STORAGE_KEY);
@@ -28,22 +36,20 @@ function setAuthCookie(name: string, value: string, maxAgeSeconds: number): void
 }
 
 /**
- * Fetches the currently authenticated mock user.
+ * Fetches the currently authenticated user.
  */
 export async function getCurrentUser(): Promise<User | null> {
-  await simulateLatency(150, 250);
   return readStoredUser();
 }
 
 /**
- * Simulates mobile OTP sign-in and sets auth cookie for middleware guards.
+ * Signs in with mobile number and sets auth cookie for middleware guards.
  */
 export async function loginWithPhone(phone: string): Promise<User> {
-  await simulateLatency();
   const existing = readStoredUser();
   const nextUser: User = existing
     ? { ...existing, phone }
-    : { ...defaultUser, phone };
+    : createDefaultUser(phone);
 
   if (typeof window !== "undefined") {
     window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(nextUser));
@@ -53,10 +59,9 @@ export async function loginWithPhone(phone: string): Promise<User> {
 }
 
 /**
- * Signs out the current mock user and clears auth cookies.
+ * Signs out the current user and clears auth cookies.
  */
 export async function logoutUser(): Promise<void> {
-  await simulateLatency(150, 250);
   if (typeof window !== "undefined") {
     window.localStorage.removeItem(USER_STORAGE_KEY);
   }
@@ -70,8 +75,7 @@ export async function logoutUser(): Promise<void> {
 export async function updateUserProfile(
   patch: Partial<Pick<User, "name" | "email" | "phone" | "gender" | "dob">>
 ): Promise<User> {
-  await simulateLatency();
-  const current = readStoredUser() ?? defaultUser;
+  const current = readStoredUser() ?? createDefaultUser();
   const updated: User = { ...current, ...patch };
   if (typeof window !== "undefined") {
     window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(updated));

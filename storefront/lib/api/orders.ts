@@ -1,23 +1,20 @@
-import ordersData from "@/data/orders.json";
 import type { Address, CartItem, Order } from "@/types";
-import { simulateLatency } from "./delay";
 
 const ORDERS_STORAGE_KEY = "cimarro-orders";
-const baseOrders = ordersData as Order[];
 
 function readStoredOrders(): Order[] {
   if (typeof window === "undefined") {
-    return baseOrders;
+    return [];
   }
   try {
     const raw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
     if (!raw) {
-      return baseOrders;
+      return [];
     }
     const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? (parsed as Order[]) : baseOrders;
+    return Array.isArray(parsed) ? (parsed as Order[]) : [];
   } catch {
-    return baseOrders;
+    return [];
   }
 }
 
@@ -45,7 +42,6 @@ export interface CreateOrderInput {
  * Fetches orders for the current user.
  */
 export async function getOrders(userId?: string): Promise<Order[]> {
-  await simulateLatency();
   const all = readStoredOrders();
   if (!userId) {
     return all;
@@ -57,7 +53,6 @@ export async function getOrders(userId?: string): Promise<Order[]> {
  * Fetches a single order by ID or order number.
  */
 export async function getOrderById(idOrNumber: string): Promise<Order | null> {
-  await simulateLatency();
   const all = readStoredOrders();
   return (
     all.find((o) => o.id === idOrNumber || o.orderNumber === idOrNumber) ??
@@ -66,10 +61,9 @@ export async function getOrderById(idOrNumber: string): Promise<Order | null> {
 }
 
 /**
- * Creates a new mock order and persists it locally.
+ * Creates a new order and persists it locally.
  */
 export async function createOrder(input: CreateOrderInput): Promise<Order> {
-  await simulateLatency();
   const subtotal = input.items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -99,28 +93,22 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
     shippingAddress: input.shippingAddress,
     paymentMethod: input.paymentMethod,
     createdAt: now.toISOString(),
-    estimatedDelivery: eta.toISOString(),
+    estimatedDelivery: eta.toISOString().slice(0, 10),
   };
 
-  const current = readStoredOrders();
-  writeStoredOrders([newOrder, ...current]);
+  const existing = readStoredOrders();
+  writeStoredOrders([newOrder, ...existing]);
   return newOrder;
 }
 
 /**
- * Cancels an order by ID and persists the updated status.
+ * Cancels an order by ID.
  */
 export async function cancelOrder(orderId: string): Promise<Order | null> {
-  await simulateLatency();
-  const current = readStoredOrders();
-  let updatedOrder: Order | null = null;
-  const next = current.map((o) => {
-    if (o.id === orderId) {
-      updatedOrder = { ...o, status: "cancelled" };
-      return updatedOrder;
-    }
-    return o;
-  });
-  writeStoredOrders(next);
-  return updatedOrder;
+  const all = readStoredOrders();
+  const updated = all.map((o) =>
+    o.id === orderId ? { ...o, status: "cancelled" as const } : o
+  );
+  writeStoredOrders(updated);
+  return updated.find((o) => o.id === orderId) ?? null;
 }

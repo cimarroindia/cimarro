@@ -1,6 +1,4 @@
 import { z } from "zod";
-import { pdpConfig } from "@/config/product";
-import { simulateLatency } from "./delay";
 
 export const ReviewItemSchema = z.object({
   id: z.string(),
@@ -11,6 +9,7 @@ export const ReviewItemSchema = z.object({
   title: z.string(),
   comment: z.string(),
   photoUrl: z.string().nullable().optional(),
+  videoUrl: z.string().nullable().optional(),
   helpfulCount: z.number().int().min(0),
   isVerified: z.boolean(),
   createdAt: z.string(),
@@ -26,40 +25,28 @@ export interface CreateReviewInput {
   title: string;
   comment: string;
   photoUrl?: string;
+  videoUrl?: string;
 }
 
 /**
- * Fetches reviews for a product (uses /api/reviews when Supabase is configured, falls back to sample reviews).
+ * Fetches reviews for a product from /api/reviews (Supabase).
  */
-export async function getProductReviews(productId: string): Promise<ReviewItem[]> {
+export async function getProductReviews(
+  productId: string
+): Promise<ReviewItem[]> {
   try {
-    const res = await fetch(`/api/reviews?productId=${encodeURIComponent(productId)}`, {
-      cache: "no-store",
-    });
+    const res = await fetch(
+      `/api/reviews?productId=${encodeURIComponent(productId)}`,
+      { cache: "no-store" }
+    );
     if (res.ok) {
       const data = (await res.json()) as { items?: ReviewItem[] };
-      if (Array.isArray(data.items) && data.items.length > 0) {
-        return data.items;
-      }
+      return Array.isArray(data.items) ? data.items : [];
     }
   } catch {
-    // fall back to sample reviews
+    // return empty list on network error
   }
-
-  await simulateLatency(100, 200);
-  return pdpConfig.reviews.sampleReviews.map((r) => ({
-    id: r.id,
-    productId,
-    authorName: r.author,
-    city: r.city,
-    rating: r.rating,
-    title: r.title,
-    comment: r.comment,
-    photoUrl: "photo" in r ? r.photo : null,
-    helpfulCount: r.helpfulCount,
-    isVerified: true,
-    createdAt: r.date,
-  }));
+  return [];
 }
 
 /**

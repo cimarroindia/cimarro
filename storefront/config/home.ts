@@ -21,22 +21,45 @@ export const homeConfig = {
     tagline: "Timeless lines, always in style",
     ctaLabel: "Shop Shirts",
     href: "/collections/shirts",
-    image: "https://picsum.photos/seed/cimarro-editorial-shirts/1600/900",
+    image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
   },
+  editorialTrio: [
+    {
+      id: "trio-1",
+      title: "HAND EMBROIDERED",
+      tagline: "Texture that does the talking.",
+      href: "/collections/shirts",
+      image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg",
+    },
+    {
+      id: "trio-2",
+      title: "JACQUARD SHIRTS",
+      tagline: "Woven patterns. Rich texture.",
+      href: "/collections/shirts",
+      image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/polos.jpg",
+    },
+    {
+      id: "trio-3",
+      title: "STRIPED SHIRTS",
+      tagline: "Timeless lines, always in style.",
+      href: "/collections/shirts",
+      image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/linen.jpg",
+    },
+  ],
   promoTiles: [
     {
       id: "tile-linen",
       eyebrow: "SUMMER EDIT",
       title: "100% Flax Linen",
       href: "/collections/linen-edit",
-      image: "https://picsum.photos/seed/cimarro-tile-linen/800/800",
+      image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/linen.jpg",
     },
     {
       id: "tile-denim",
       eyebrow: "ATELIER",
-      title: "Raw & Washed Denim",
-      href: "/collections/denim",
-      image: "https://picsum.photos/seed/cimarro-tile-denim/800/800",
+      title: "Bootcut & Raw Denim",
+      href: "/collections/bootcut-jeans",
+      image: "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/bootcut.jpg",
     },
   ],
   trendingSection: {
@@ -78,4 +101,12 @@ export const homeConfig = {
     { id: "cod", label: "COD available" },
     { id: "secure", label: "Secure payments" },
   ],
+  reelsSection: {
+    title: "Shop the look",
+    emptyText: "Upload your first reel in Admin → Reels.",
+  },
+  videoReviewsSection: {
+    title: "Let customers speak for us",
+    ratingSummary: "4.6",
+  },
 } as const;

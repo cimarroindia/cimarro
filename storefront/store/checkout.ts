@@ -2,7 +2,6 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import userData from "@/data/user.json";
 import type { Address, Order } from "@/types";
 
 export type CheckoutStep = 1 | 2 | 3;
@@ -30,7 +29,7 @@ interface CheckoutState {
   resetProgress: () => void;
 }
 
-const initialAddresses = userData.addresses as Address[];
+const initialAddresses: Address[] = [];
 
 export const useCheckoutStore = create<CheckoutState>()(
   persist(

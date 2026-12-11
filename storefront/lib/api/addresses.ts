@@ -1,32 +1,44 @@
-import { z } from "zod";
-import userData from "@/data/user.json";
-import { AddressSchema, type Address } from "@/types";
-import { apiRequest, USE_MOCK_API } from "./client";
-import { simulateLatency } from "./delay";
+import type { Address } from "@/types";
 
-const mockAddresses = [...(userData.addresses as Address[])];
+const ADDRESSES_STORAGE_KEY = "cimarro-addresses";
+
+function readStoredAddresses(): Address[] {
+  if (typeof window === "undefined") {
+    return [];
+  }
+  try {
+    const raw = window.localStorage.getItem(ADDRESSES_STORAGE_KEY);
+    if (!raw) {
+      return [];
+    }
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as Address[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredAddresses(next: Address[]): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  try {
+    window.localStorage.setItem(ADDRESSES_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export async function getAddresses(): Promise<Address[]> {
-  if (!USE_MOCK_API) {
-    return apiRequest<Address[]>("/addresses", {
-      responseSchema: z.array(AddressSchema),
-    });
-  }
-  await simulateLatency(150, 250);
-  return mockAddresses;
+  return readStoredAddresses();
 }
 
 export async function createAddress(address: Address): Promise<Address> {
-  if (!USE_MOCK_API) {
-    return apiRequest<Address, Address>("/addresses", {
-      method: "POST",
-      body: address,
-      requestSchema: AddressSchema,
-      responseSchema: AddressSchema,
-    });
-  }
-  await simulateLatency(150, 250);
-  mockAddresses.unshift(address);
+  const current = readStoredAddresses();
+  const next = address.isDefault
+    ? [address, ...current.map((a) => ({ ...a, isDefault: false }))]
+    : [address, ...current];
+  writeStoredAddresses(next);
   return address;
 }
 
@@ -34,22 +46,13 @@ export async function updateAddressById(
   id: string,
   patch: Address
 ): Promise<Address> {
-  if (!USE_MOCK_API) {
-    return apiRequest<Address, Address>(`/addresses/${id}`, {
-      method: "PATCH",
-      body: patch,
-      requestSchema: AddressSchema,
-      responseSchema: AddressSchema,
-    });
-  }
-  await simulateLatency(150, 250);
+  const current = readStoredAddresses();
+  const next = current.map((a) => (a.id === id ? patch : a));
+  writeStoredAddresses(next);
   return patch;
 }
 
 export async function deleteAddressById(id: string): Promise<void> {
-  if (!USE_MOCK_API) {
-    await apiRequest(`/addresses/${id}`, { method: "DELETE" });
-    return;
-  }
-  await simulateLatency(150, 250);
+  const current = readStoredAddresses();
+  writeStoredAddresses(current.filter((a) => a.id !== id));
 }
