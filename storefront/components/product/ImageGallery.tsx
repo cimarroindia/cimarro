@@ -76,7 +76,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
           const active = idx === activeIndex;
           return (
             <button
-              key={src}
+              key={`${src}-${idx}`}
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`View image ${idx + 1}`}
@@ -99,9 +99,9 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
       </div>
 
       {/* Main Image Carousel */}
-      <div className="relative flex-1 overflow-hidden rounded-[2px] border border-gray-200 bg-gray-100">
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-[2px] border border-gray-200 bg-gray-100">
         <motion.div
-          key={images[activeIndex]}
+          key={`${images[activeIndex]}-${activeIndex}`}
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.18}
@@ -111,7 +111,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
             setZoomed(false);
             setLightboxOpen(true);
           }}
-          className="group relative aspect-[3/4] w-full cursor-zoom-in overflow-hidden"
+          className="group relative mx-auto aspect-[3/4] h-[58dvh] max-h-[520px] w-auto max-w-full cursor-zoom-in overflow-hidden sm:h-[64dvh] sm:max-h-[600px] lg:h-[calc(100dvh-9.5rem)] lg:max-h-[740px]"
         >
           <Image
             src={images[activeIndex]}
@@ -120,7 +120,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
             priority={activeIndex === 0}
             sizes="(max-width: 1024px) 100vw, 45vw"
             style={{ transformOrigin: hoverOrigin }}
-            className="object-cover transition-transform duration-300 lg:group-hover:scale-125"
+            className="object-cover object-top transition-transform duration-300 lg:group-hover:scale-125"
           />
         </motion.div>
 
@@ -134,7 +134,7 @@ export function ImageGallery({ images, productName }: ImageGalleryProps) {
           <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-1.5 lg:hidden">
             {images.map((src, idx) => (
               <button
-                key={src}
+                key={`${src}-${idx}`}
                 type="button"
                 aria-label={`Slide ${idx + 1}`}
                 onClick={() => setActiveIndex(idx)}

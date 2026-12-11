@@ -53,7 +53,7 @@ export function MenuClient() {
       {/* Story-Style Horizontal 16:10 Scroller */}
       <section className="border-b border-gray-200 py-5">
         <div className="container">
-          <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:mx-0 md:px-0">
+          <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1">
             {menuStoryCards.map((story) => (
               <Link
                 key={story.id}

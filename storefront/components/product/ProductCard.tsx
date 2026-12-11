@@ -43,7 +43,13 @@ export function ProductCard({
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-gray-100">
         <Link href={`/product/${product.slug}`} className="block h-full w-full">
           <Image
-            src={product.images[0]}
+            src={
+              product.images[0] &&
+              !product.images[0].includes("picsum.photos") &&
+              !product.images[0].includes("images.unsplash.com")
+                ? product.images[0]
+                : "https://ybyikegimypgroipujjh.supabase.co/storage/v1/object/public/cimarro-media/catalog/shirts.jpg"
+            }
             alt={product.name}
             fill
             placeholder="blur"

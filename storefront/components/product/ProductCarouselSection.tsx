@@ -32,7 +32,7 @@ export function ProductCarouselSection({
     <section className="border-t border-gray-200 py-8">
       <div className="flex flex-col gap-5">
         <SectionHeader eyebrow={eyebrow} title={title} />
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:gap-5 md:px-0">
+        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:gap-5">
           {products.map((product) => (
             <div
               key={product.id}

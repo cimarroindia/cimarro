@@ -33,12 +33,12 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
             <Link
               key={cat.id}
               href={`/collections/${cat.slug}`}
-              className="group flex flex-col items-center justify-between gap-2 border-b border-r border-gray-200 bg-white p-3 text-center transition-colors hover:bg-gray-50"
+              className="group flex flex-col items-center justify-between gap-1 border-b border-r border-gray-200 bg-white p-1 text-center transition-colors hover:bg-gray-50"
             >
-              <span className="text-[11px] font-bold uppercase tracking-wider text-black">
+              <span className="px-1 pt-1.5 text-[11px] font-bold uppercase tracking-wider text-black">
                 {cat.name}
               </span>
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-gray-100">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-gray-100">
                 <Image
                   src={cat.image}
                   alt={cat.name}
@@ -52,17 +52,17 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
         </div>
 
         {/* Desktop 6-col clean horizontal strip */}
-        <div className="hidden lg:grid lg:grid-cols-6 lg:gap-6">
+        <div className="hidden lg:grid lg:grid-cols-6 lg:gap-4">
           {desktopCategories.map((cat) => (
             <Link
               key={cat.id}
               href={`/collections/${cat.slug}`}
-              className="group flex flex-col items-center gap-3 text-center"
+              className="group flex flex-col items-center gap-1.5 text-center"
             >
               <span className="text-xs font-bold uppercase tracking-wider text-black group-hover:text-accent transition-colors">
                 {cat.name}
               </span>
-              <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-gray-50">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-gray-50">
                 <Image
                   src={cat.image}
                   alt={cat.name}

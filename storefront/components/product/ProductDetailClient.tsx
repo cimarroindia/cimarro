@@ -149,7 +149,7 @@ export function ProductDetailClient({
 
         {/* Top 2-Column Layout */}
         <div className="mt-4 grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 lg:sticky lg:top-20 lg:self-start">
             <ImageGallery images={product.images} productName={product.name} />
           </div>
 

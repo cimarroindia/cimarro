@@ -10,6 +10,14 @@ function RouteProgressInner() {
   const [progress, setProgress] = React.useState(0);
   const [visible, setVisible] = React.useState(false);
   const isFirstRender = React.useRef(true);
+  const prevPathname = React.useRef(pathname);
+
+  React.useEffect(() => {
+    if (prevPathname.current !== pathname) {
+      prevPathname.current = pathname;
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [pathname]);
 
   React.useEffect(() => {
     if (isFirstRender.current) {

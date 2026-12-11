@@ -85,6 +85,16 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: "cimarro-cart",
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          state.items = state.items.filter(
+            (i) =>
+              i.image &&
+              !i.image.includes("picsum.photos") &&
+              !i.image.includes("images.unsplash.com")
+          );
+        }
+      },
     }
   )
 );

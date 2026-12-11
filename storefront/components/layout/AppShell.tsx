@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { MotionConfig } from "framer-motion";
+import { AuthSync } from "@/components/shared/AuthSync";
 import { SearchOverlay } from "@/components/shared/SearchOverlay";
 import { ToastProvider } from "@/components/shared/ToastProvider";
 import { BackToTop } from "./BackToTop";
@@ -20,6 +21,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
+        <AuthSync />
         <OfflineToast />
         <RouteProgressBar />
         <a

@@ -23,6 +23,16 @@ export const useRecentlyViewedStore = create<RecentlyViewedState>()(
     }),
     {
       name: "cimarro-recently-viewed",
+      onRehydrateStorage: () => (state) => {
+        if (state) {
+          state.items = state.items.filter(
+            (p) =>
+              p.images?.[0] &&
+              !p.images[0].includes("picsum.photos") &&
+              !p.images[0].includes("images.unsplash.com")
+          );
+        }
+      },
     }
   )
 );

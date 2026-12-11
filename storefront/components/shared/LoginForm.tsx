@@ -4,139 +4,128 @@ import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { z } from "zod";
 import { accountConfig } from "@/config/account";
-import { loginWithPhone } from "@/lib/api/auth";
+import {
+  loginWithEmail,
+  loginWithGoogle,
+  signUpWithEmail,
+} from "@/lib/api/auth";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { useToast } from "@/components/shared/ToastProvider";
 
-const phoneSchema = z.string().regex(/^[6-9]\d{9}$/);
-const MOCK_OTP = "123456";
+const signInSchema = z.object({
+  email: z.string().trim().email("Enter a valid email address."),
+  password: z.string().min(6, "Password must be at least 6 characters."),
+});
+
+const signUpSchema = signInSchema.extend({
+  name: z.string().trim().min(2, "Enter your full name."),
+});
 
 export interface LoginFormProps {
-  allowGuest?: boolean;
   onSuccess?: () => void;
 }
 
 /**
- * +91 mobile OTP login flow with 6-box auto-advance, paste support, and 30s resend timer.
+ * Customer sign-in and sign-up form supporting Google OAuth and Email/Password only.
  */
-export function LoginForm({ allowGuest = true, onSuccess }: LoginFormProps) {
+export function LoginForm({ onSuccess }: LoginFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next") ?? "/account";
 
   const setUser = useAuthStore((s) => s.setUser);
-  const setGuest = useAuthStore((s) => s.setGuest);
   const { showToast } = useToast();
 
-  const [step, setStep] = React.useState<"phone" | "otp">("phone");
-  const [phone, setPhone] = React.useState("");
-  const [phoneError, setPhoneError] = React.useState<string | undefined>();
-  const [otpDigits, setOtpDigits] = React.useState<string[]>([
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-  ]);
-  const [otpError, setOtpError] = React.useState<string | undefined>();
-  const [resendTimer, setResendTimer] = React.useState(30);
+  const [mode, setMode] = React.useState<"signin" | "signup">("signin");
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [error, setError] = React.useState<string | null>(null);
+  const [notice, setNotice] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = React.useState(false);
 
-  const otpRefs = React.useRef<Array<HTMLInputElement | null>>([]);
-
-  React.useEffect(() => {
-    if (step !== "otp" || resendTimer <= 0) {
-      return;
+  const handleGoogleAuth = async () => {
+    setError(null);
+    setNotice(null);
+    setIsGoogleLoading(true);
+    try {
+      await loginWithGoogle(nextPath);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not start Google sign-in."
+      );
+      setIsGoogleLoading(false);
     }
-    const id = window.setTimeout(() => setResendTimer((t) => t - 1), 1000);
-    return () => window.clearTimeout(id);
-  }, [step, resendTimer]);
+  };
 
-  const handleSendOtp = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!phoneSchema.safeParse(phone).success) {
-      setPhoneError(accountConfig.login.phoneError);
+    setError(null);
+    setNotice(null);
+
+    if (mode === "signin") {
+      const parsed = signInSchema.safeParse({ email, password });
+      if (!parsed.success) {
+        setError(parsed.error.issues[0]?.message ?? "Check your credentials.");
+        return;
+      }
+
+      setIsLoading(true);
+      try {
+        const user = await loginWithEmail(
+          parsed.data.email,
+          parsed.data.password
+        );
+        setUser(user);
+        showToast(accountConfig.login.successToast, "success");
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          router.push(nextPath);
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Sign in failed.");
+      } finally {
+        setIsLoading(false);
+      }
       return;
     }
-    setPhoneError(undefined);
-    setOtpDigits(["", "", "", "", "", ""]);
-    setOtpError(undefined);
-    setResendTimer(30);
-    setStep("otp");
-    window.setTimeout(() => otpRefs.current[0]?.focus(), 30);
-  };
 
-  const handleOtpChange = (index: number, raw: string) => {
-    const digit = raw.replace(/\D/g, "").slice(-1);
-    const next = [...otpDigits];
-    next[index] = digit;
-    setOtpDigits(next);
-    if (otpError) {
-      setOtpError(undefined);
-    }
-    if (digit && index < 5) {
-      otpRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleOtpKeyDown = (
-    index: number,
-    e: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (e.key === "Backspace" && !otpDigits[index] && index > 0) {
-      otpRefs.current[index - 1]?.focus();
-    }
-  };
-
-  const handleOtpPaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
-    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
-    if (!pasted) {
+    const parsed = signUpSchema.safeParse({ name, email, password });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Check your details.");
       return;
     }
-    e.preventDefault();
-    const next = ["", "", "", "", "", ""];
-    for (let i = 0; i < pasted.length; i++) {
-      next[i] = pasted[i];
-    }
-    setOtpDigits(next);
-    const focusIdx = Math.min(5, pasted.length);
-    otpRefs.current[focusIdx]?.focus();
-  };
 
-  const handleVerifyOtp = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const joined = otpDigits.join("");
-    if (joined !== MOCK_OTP) {
-      setOtpError(accountConfig.login.otpInvalidError);
-      return;
-    }
-    setOtpError(undefined);
     setIsLoading(true);
     try {
-      const user = await loginWithPhone(phone);
-      setUser(user);
-      showToast(accountConfig.login.successToast, "success");
-      if (onSuccess) {
-        onSuccess();
-      } else {
-        router.push(nextPath);
+      const result = await signUpWithEmail(
+        parsed.data.name,
+        parsed.data.email,
+        parsed.data.password
+      );
+      if (result.needsEmailConfirmation) {
+        setNotice(accountConfig.login.confirmEmailNotice);
+        setMode("signin");
+        setPassword("");
+      } else if (result.user) {
+        setUser(result.user);
+        showToast(accountConfig.login.successToast, "success");
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          router.push(nextPath);
+        }
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign up failed.");
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleGuest = () => {
-    document.cookie = `cimarro-guest=1; path=/; max-age=86400; SameSite=Lax`;
-    setGuest(true);
-    if (onSuccess) {
-      onSuccess();
-    } else {
-      router.push(nextPath.startsWith("/checkout") ? nextPath : "/");
     }
   };
 
@@ -147,130 +136,148 @@ export function LoginForm({ allowGuest = true, onSuccess }: LoginFormProps) {
         title={accountConfig.login.title}
       />
 
-      {step === "phone" ? (
-        <form onSubmit={handleSendOtp} className="flex flex-col gap-4">
-          <p className="text-sm text-gray-600">{accountConfig.login.subtitle}</p>
+      <p className="text-sm text-gray-600">{accountConfig.login.subtitle}</p>
 
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="login-phone"
-              className="text-xs font-semibold uppercase tracking-wider text-gray-900"
-            >
-              {accountConfig.login.phoneLabel}
-            </label>
-            <div className="flex items-center rounded-[2px] border border-gray-300 focus-within:border-black">
-              <span className="inline-flex min-h-12 items-center border-r border-gray-300 bg-gray-50 px-3.5 text-sm font-semibold text-black">
-                +91
-              </span>
-              <input
-                id="login-phone"
-                type="tel"
-                inputMode="numeric"
-                maxLength={10}
-                value={phone}
-                onChange={(e) => {
-                  setPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
-                  if (phoneError) {
-                    setPhoneError(undefined);
-                  }
-                }}
-                placeholder={accountConfig.login.phonePlaceholder}
-                className="min-h-12 flex-1 bg-transparent px-3.5 text-sm text-black placeholder:text-gray-600 focus:outline-none"
-              />
-            </div>
-            {phoneError && (
-              <p className="text-xs font-medium text-price-red">{phoneError}</p>
-            )}
-          </div>
+      {/* Google Auth */}
+      <button
+        type="button"
+        onClick={() => void handleGoogleAuth()}
+        disabled={isGoogleLoading || isLoading}
+        className="flex min-h-12 w-full items-center justify-center gap-3 rounded-[2px] border border-gray-300 bg-white px-4 text-xs font-bold uppercase tracking-[0.14em] text-black hover:border-black hover:bg-gray-50 disabled:opacity-50 cursor-pointer"
+      >
+        <svg
+          className="h-4 w-4 shrink-0"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            fill="#4285F4"
+            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+          />
+        </svg>
+        <span>
+          {isGoogleLoading ? "Redirecting..." : accountConfig.login.googleLabel}
+        </span>
+      </button>
 
-          <Button type="submit" variant="primary" className="w-full">
-            {accountConfig.login.sendOtpLabel}
-          </Button>
+      {/* Divider */}
+      <div className="relative flex items-center justify-center">
+        <span className="h-px w-full bg-gray-200" aria-hidden="true" />
+        <span className="absolute bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+          {accountConfig.login.dividerLabel}
+        </span>
+      </div>
 
-          {allowGuest && (
-            <Button
-              type="button"
-              variant="ghost"
-              className="w-full"
-              onClick={handleGuest}
-            >
-              {accountConfig.login.guestLabel}
-            </Button>
+      {/* Sign In / Sign Up Mode Switcher */}
+      <div className="grid grid-cols-2 border border-gray-200">
+        <button
+          type="button"
+          onClick={() => {
+            setMode("signin");
+            setError(null);
+          }}
+          className={cn(
+            "min-h-11 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer transition-colors",
+            mode === "signin"
+              ? "bg-black text-white"
+              : "bg-white text-gray-600 hover:text-black"
           )}
-        </form>
-      ) : (
-        <form onSubmit={handleVerifyOtp} className="flex flex-col gap-5">
-          <div>
-            <h2 className="text-base font-bold text-black">
-              {accountConfig.login.otpHeading}
-            </h2>
-            <p className="mt-1 text-xs text-gray-600">
-              {accountConfig.login.otpSubtextPrefix} {phone} ·{" "}
-              <button
-                type="button"
-                onClick={() => setStep("phone")}
-                className="font-semibold text-accent underline underline-offset-4 cursor-pointer"
-              >
-                {accountConfig.login.changePhoneLabel}
-              </button>
-            </p>
-            <p className="mt-1 text-xs font-medium text-gray-600">
-              {accountConfig.login.otpHint}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-6 gap-2">
-            {otpDigits.map((digit, idx) => (
-              <input
-                key={idx}
-                ref={(el) => {
-                  otpRefs.current[idx] = el;
-                }}
-                type="text"
-                inputMode="numeric"
-                maxLength={1}
-                aria-label={`OTP digit ${idx + 1}`}
-                value={digit}
-                onChange={(e) => handleOtpChange(idx, e.target.value)}
-                onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                onPaste={handleOtpPaste}
-                className={cn(
-                  "h-12 w-full rounded-[2px] border text-center text-base font-bold text-black focus:border-black",
-                  otpError ? "border-price-red" : "border-gray-300"
-                )}
-              />
-            ))}
-          </div>
-          {otpError && (
-            <p className="text-xs font-medium text-price-red">{otpError}</p>
+        >
+          {accountConfig.login.signInTab}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setMode("signup");
+            setError(null);
+          }}
+          className={cn(
+            "min-h-11 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer transition-colors",
+            mode === "signup"
+              ? "bg-black text-white"
+              : "bg-white text-gray-600 hover:text-black"
           )}
+        >
+          {accountConfig.login.signUpTab}
+        </button>
+      </div>
 
-          <Button
-            type="submit"
-            variant="primary"
-            className="w-full"
-            isLoading={isLoading}
-          >
-            {accountConfig.login.verifyLabel}
-          </Button>
-
-          <div className="text-center text-xs text-gray-600">
-            {resendTimer > 0 ? (
-              <span>
-                {accountConfig.login.resendPrefix} {resendTimer}s
-              </span>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setResendTimer(30)}
-                className="font-semibold text-black underline underline-offset-4 cursor-pointer"
-              >
-                {accountConfig.login.resendLabel}
-              </button>
-            )}
-          </div>
-        </form>
+      {notice && (
+        <div
+          role="status"
+          className="rounded-[2px] border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900"
+        >
+          {notice}
+        </div>
       )}
+
+      {error && (
+        <div
+          role="alert"
+          className="rounded-[2px] border border-price-red/30 bg-red-50 px-4 py-3 text-xs text-price-red"
+        >
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        {mode === "signup" && (
+          <Input
+            label={accountConfig.login.nameLabel}
+            type="text"
+            autoComplete="name"
+            placeholder={accountConfig.login.namePlaceholder}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        )}
+
+        <Input
+          label={accountConfig.login.emailLabel}
+          type="email"
+          autoComplete="email"
+          placeholder={accountConfig.login.emailPlaceholder}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+
+        <Input
+          label={accountConfig.login.passwordLabel}
+          type="password"
+          autoComplete={mode === "signin" ? "current-password" : "new-password"}
+          placeholder={accountConfig.login.passwordPlaceholder}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          minLength={6}
+          required
+        />
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          isLoading={isLoading}
+          className="w-full"
+        >
+          {mode === "signin"
+            ? accountConfig.login.signInButton
+            : accountConfig.login.signUpButton}
+        </Button>
+      </form>
     </div>
   );
 }

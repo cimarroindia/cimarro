@@ -57,13 +57,13 @@ export function BottomNav() {
         key={tab.id}
         href={tab.href}
         aria-current={active ? "page" : undefined}
-        className="relative flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[10px] font-medium"
+        className="relative flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-[2px] px-1 py-1 text-[10px] font-medium"
       >
         {active && (
           <motion.span
             layoutId="bottom-nav-active"
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
-            className="absolute inset-0.5 rounded-xl bg-peach/90"
+            className="absolute inset-0.5 rounded-[2px] bg-peach/90"
             aria-hidden="true"
           />
         )}
@@ -109,12 +109,12 @@ export function BottomNav() {
         className="fixed bottom-[calc(12px+env(safe-area-inset-bottom))] left-3 right-3 z-40 lg:hidden"
       >
         <div className="mx-auto flex max-w-md items-center gap-2.5">
-          <div className="flex flex-1 items-center justify-between rounded-2xl border border-white/60 bg-white/75 px-1.5 py-1 shadow-elevated backdrop-blur-xl">
+          <div className="flex flex-1 items-center justify-between rounded-[2px] border border-gray-200/80 bg-white/85 px-1.5 py-1 shadow-elevated backdrop-blur-xl">
             {mainTabs.map(renderTab)}
           </div>
 
           {storesTab && (
-            <div className="flex w-[68px] shrink-0 items-center justify-center rounded-2xl border border-white/60 bg-white/75 px-1 py-1 shadow-elevated backdrop-blur-xl">
+            <div className="flex w-[68px] shrink-0 items-center justify-center rounded-[2px] border border-gray-200/80 bg-white/85 px-1 py-1 shadow-elevated backdrop-blur-xl">
               {renderTab(storesTab)}
             </div>
           )}
@@ -125,7 +125,7 @@ export function BottomNav() {
       {storesTab && (
         <Link
           href={storesTab.href}
-          className="hidden lg:flex fixed bottom-5 right-5 z-40 h-16 w-16 flex-col items-center justify-center gap-1 rounded-xl border border-gray-200 bg-white/90 text-[11px] font-medium text-gray-800 shadow-elevated backdrop-blur-md hover:border-black transition-colors"
+          className="hidden lg:flex fixed bottom-5 right-5 z-40 h-16 w-16 flex-col items-center justify-center gap-1 rounded-[2px] border border-gray-200 bg-white/90 text-[11px] font-medium text-gray-800 shadow-elevated backdrop-blur-md hover:border-black transition-colors"
         >
           <Clapperboard className="h-5 w-5 text-black" strokeWidth={1.6} aria-hidden="true" />
           <span>{storesTab.label}</span>
